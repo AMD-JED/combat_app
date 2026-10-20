@@ -47,7 +47,9 @@ class _ReelsScreenState extends ConsumerState<ReelsScreen> {
   void didUpdateWidget(ReelsScreen old) {
     super.didUpdateWidget(old);
     if (widget.isActive && !old.isActive) {
-      ref.read(reelsProvider.notifier).ensureLoaded();
+      // didUpdateWidget runs while the tree is building, and Riverpod forbids
+      // changing a provider then: defer to after the build (same as initState).
+      Future.microtask(() => ref.read(reelsProvider.notifier).ensureLoaded());
     }
   }
 
