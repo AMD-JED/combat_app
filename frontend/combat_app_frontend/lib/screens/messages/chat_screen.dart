@@ -19,7 +19,15 @@ class ChatScreen extends ConsumerStatefulWidget {
   final int conversationId;
   final UserModel otherUser;
 
-  const ChatScreen({super.key, required this.conversationId, required this.otherUser});
+  /// Opens with the sparring invitation already typed in the text box.
+  final bool prefillChallenge;
+
+  const ChatScreen({
+    super.key,
+    required this.conversationId,
+    required this.otherUser,
+    this.prefillChallenge = false,
+  });
 
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
@@ -45,6 +53,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       final has = _textController.text.trim().isNotEmpty;
       if (has != _hasText) setState(() => _hasText = has);
     });
+    if (widget.prefillChallenge) {
+      // Needs the localized text, so wait for the first frame.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _textController.text = AppLocalizations.of(context)!.chatChallengeMessage;
+        _textController.selection = TextSelection.collapsed(offset: _textController.text.length);
+      });
+    }
   }
 
   @override

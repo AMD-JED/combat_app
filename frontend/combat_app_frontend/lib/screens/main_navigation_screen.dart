@@ -22,6 +22,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen> {
 
   // Tab indexes — keep in sync with the NavigationDestinations below.
   static const int _reelsIndex = 1;
+  static const int _searchIndex = 2;
 
   @override
   void initState() {
@@ -50,7 +51,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen> {
           // The IndexedStack keeps hidden tabs alive: tell Reels when it is
           // really on screen so it pauses the video otherwise.
           ReelsScreen(isActive: _selectedIndex == _reelsIndex),
-          const SearchScreen(),
+          SearchScreen(isActive: _selectedIndex == _searchIndex),
           const ConversationsScreen(),
           const ProfileScreen(),
         ],

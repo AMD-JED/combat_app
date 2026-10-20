@@ -61,6 +61,21 @@ class ApiConfig {
   static String reelLike(int id) => '/reels/$id/like';
   static String reelComments(int id) => '/reels/$id/comments';
 
+  // Gyms, open mats, group sessions, sparring suggestions
+  static const String gyms = '/gyms/';
+  static String gymById(int id) => '/gyms/$id';
+  static String gymJoin(int id) => '/gyms/$id/join';
+  static String gymLeave(int id) => '/gyms/$id/leave';
+  static String gymOpenMats(int id) => '/gyms/$id/open-mats';
+  static String gymSessions(int id) => '/gyms/$id/sessions';
+  static const String openMats = '/open-mats/';
+  static String openMatById(int id) => '/open-mats/$id';
+  static String openMatRsvp(int id) => '/open-mats/$id/rsvp';
+  static const String groupSessions = '/group-sessions/';
+  static String groupSessionById(int id) => '/group-sessions/$id';
+  static String groupSessionJoin(int id) => '/group-sessions/$id/join';
+  static const String sparringSuggestions = '/sparring/suggestions';
+
   // Posts
   static const String postsFeed = '/posts/feed';
   static const String createPost = '/posts/';

@@ -54,7 +54,7 @@
   "searchTab": "Search",
   "messagesTab": "Messages",
   "profileTab": "Profile",
-  "searchHint": "Search by name or username...",
+  "searchHint": "Search gyms, sessions, athletes…",
   "searchEmptyPrompt": "Search for other athletes to follow",
   "searchNoResults": "No results",
   "messageButton": "Message",
@@ -293,5 +293,135 @@
   "reelPublish": "Publish",
   "reelUploading": "Uploading your reel — this can take a while…",
   "reelPublishFailed": "Couldn't publish your reel",
-  "reelPublished": "Reel published!"
+  "reelPublished": "Reel published!",
+  "searchCategoryGyms": "Gyms",
+  "searchCategorySessions": "Sessions",
+  "searchCategoryOpenMats": "Open mats",
+  "searchCategoryAthletes": "Athletes",
+  "searchSportAll": "All sports",
+  "searchSectionGyms": "Gyms & clubs",
+  "searchSectionSessions": "Group sessions",
+  "searchSectionOpenMats": "Open mats & free slots",
+  "searchSectionAthletes": "Athletes",
+  "searchSectionSuggestions": "Suggested sparring partners",
+  "searchEmptyGyms": "No gym found.",
+  "searchEmptySessions": "No upcoming session.",
+  "searchEmptyOpenMats": "No upcoming open mat.",
+  "searchEmptyAthletes": "No athlete found.",
+  "searchNeedCombatProfile": "Add a combat sport profile to get sparring partner suggestions.",
+  "searchLoadFailed": "Couldn't load this list",
+  "searchRetry": "Retry",
+  "searchSeeAll": "See all",
+  "gymMembers": "{count, plural, =0{No members} =1{1 member} other{{count} members}}",
+  "@gymMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gymJoin": "Join gym",
+  "gymLeave": "Leave gym",
+  "gymMemberBadge": "Member",
+  "gymOwnerBadge": "Owner",
+  "gymJoinedSnack": "You joined {name}",
+  "@gymJoinedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gymLeftSnack": "You left {name}",
+  "@gymLeftSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDirections": "Directions",
+  "gymCall": "Call",
+  "gymHeadCoach": "Head coach",
+  "gymAbout": "About",
+  "gymDisciplines": "Disciplines",
+  "gymUpcomingSessions": "Upcoming sessions",
+  "gymOpenMats": "Open mats",
+  "gymNothingScheduled": "Nothing scheduled yet.",
+  "gymViewDetails": "View details",
+  "gymLoadFailed": "Couldn't load this gym",
+  "sessionJoin": "Join",
+  "sessionJoined": "Enrolled",
+  "sessionFull": "Full",
+  "sessionSlotsLeft": "{count} spots left",
+  "@sessionSlotsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDuration": "{minutes} min",
+  "@sessionDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionFree": "Free",
+  "sessionCoach": "Coach",
+  "sessionJoinedSnack": "You're in!",
+  "sessionLeftSnack": "Enrolment cancelled",
+  "sessionFullSnack": "This session is full.",
+  "intensityLow": "Light",
+  "intensityModerate": "Moderate",
+  "intensityIntense": "Intense",
+  "intensityElite": "Elite",
+  "openMatParticipate": "Join ({count})",
+  "@openMatParticipate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openMatGoing": "Going ({count})",
+  "@openMatGoing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openMatEvery": "Every {day}",
+  "@openMatEvery": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "openMatRsvpOk": "See you there!",
+  "openMatRsvpCancelled": "RSVP cancelled",
+  "weekdayMonday": "Monday",
+  "weekdayTuesday": "Tuesday",
+  "weekdayWednesday": "Wednesday",
+  "weekdayThursday": "Thursday",
+  "weekdayFriday": "Friday",
+  "weekdaySaturday": "Saturday",
+  "weekdaySunday": "Sunday",
+  "athleteChallenge": "Challenge",
+  "athleteMessage": "Message",
+  "athleteMatch": "Match {score}/3",
+  "@athleteMatch": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "sportNameCombat": "Combat sports",
+  "sportNameFootball": "Football",
+  "sportNameRunning": "Running"
 }

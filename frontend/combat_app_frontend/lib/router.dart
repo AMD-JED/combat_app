@@ -8,6 +8,7 @@ import 'screens/auth/login_screen.dart';
 import 'screens/auth/register_screen.dart';
 import 'screens/main_navigation_screen.dart';
 import 'screens/feed/create_post_screen.dart';
+import 'screens/gyms/gym_detail_screen.dart';
 import 'screens/profile/edit_profile_screen.dart';
 import 'screens/profile/public_profile_screen.dart';
 import 'screens/settings/settings_screen.dart';
@@ -75,7 +76,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final conversationId = int.parse(state.pathParameters['conversationId']!);
           final otherUser = state.extra as UserModel;
-          return ChatScreen(conversationId: conversationId, otherUser: otherUser);
+          // `?challenge=1` (Search's challenge button) pre-fills the sparring
+          // invitation in the text box; the person still presses send.
+          final challenge = state.uri.queryParameters['challenge'] == '1';
+          return ChatScreen(
+            conversationId: conversationId,
+            otherUser: otherUser,
+            prefillChallenge: challenge,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/gyms/:id',
+        builder: (context, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '');
+          return GymDetailScreen(gymId: id ?? 0);
         },
       ),
       GoRoute(
