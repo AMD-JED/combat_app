@@ -4,6 +4,7 @@ from sqlalchemy import and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.models.gym import Gym
 from app.models.open_mat import OpenMat, OpenMatRSVP
 from app.repositories.base_repository import BaseRepository
 
@@ -24,6 +25,20 @@ class OpenMatRepository(BaseRepository[OpenMat]):
             .options(selectinload(OpenMat.gym))
             .where(OpenMat.gym_id == gym_id)
             .order_by(OpenMat.created_at.desc())
+        )
+        return list(result.scalars().all())
+
+    async def list_candidates(self, cap: int = 500) -> List[OpenMat]:
+        """Open mats of active gyms with their gym loaded. "Upcoming", the
+        sport filter and text matching are applied by the caller in Python
+        (recurring events have no single datetime to compare in SQL)."""
+        result = await self.db.execute(
+            select(OpenMat)
+            .join(Gym, Gym.id == OpenMat.gym_id)
+            .options(selectinload(OpenMat.gym))
+            .where(Gym.is_active.is_(True))
+            .order_by(OpenMat.created_at.desc(), OpenMat.id.desc())
+            .limit(cap)
         )
         return list(result.scalars().all())
 

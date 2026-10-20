@@ -52,6 +52,7 @@ class GymResponse(BaseModel):
     is_active: bool
     owner: Optional[UserPublicResponse] = None
     member_count: int
+    is_member: bool = False  # viewer is a member (owner included); False when anonymous
     created_at: datetime
     updated_at: Optional[datetime] = None
 

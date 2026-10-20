@@ -29,6 +29,16 @@ class GymRepository(BaseRepository[Gym]):
         )
         return list(result.scalars().all())
 
+    async def list_active_all(self, q: Optional[str] = None, cap: int = 500) -> List[Gym]:
+        """Active gyms, optionally name/location ILIKE-filtered, newest first.
+        Returned unsliced (up to `cap`) so the caller can filter the JSON
+        `sports` column in Python before paginating."""
+        stmt = select(Gym).options(selectinload(Gym.owner)).where(Gym.is_active.is_(True))
+        if q:
+            stmt = stmt.where(or_(Gym.name.ilike(f"%{q}%"), Gym.location.ilike(f"%{q}%")))
+        result = await self.db.execute(stmt.order_by(Gym.created_at.desc(), Gym.id.desc()).limit(cap))
+        return list(result.scalars().all())
+
     async def search(self, query: str, skip: int = 0, limit: int = 20) -> List[Gym]:
         result = await self.db.execute(
             select(Gym)

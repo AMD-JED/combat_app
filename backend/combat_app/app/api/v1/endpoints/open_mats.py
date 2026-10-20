@@ -1,13 +1,15 @@
+from datetime import datetime, timezone
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
-from app.core.dependencies import get_current_active_user
+from app.core.dependencies import get_current_active_user, get_optional_user
 from app.models.user import User
 from app.repositories.open_mat_repository import OpenMatRepository
 from app.schemas.open_mat import OpenMatResponse, OpenMatRSVPResponse
+from app.utils.datetime_utils import next_open_mat_occurrence
 
 router = APIRouter(prefix="/open-mats", tags=["Open Mats"])
 
@@ -41,19 +43,58 @@ async def _to_open_mat_response(
     )
 
 
+@router.get("/", response_model=List[OpenMatResponse])
+async def list_upcoming_open_mats(
+    q: Optional[str] = Query(None, min_length=1),
+    sport: Optional[str] = Query(None, description="Sport.slug offered by the gym, e.g. 'combat'"),
+    skip: int = Query(0, ge=0),
+    limit: int = Query(20, ge=1, le=50),
+    current_user: Optional[User] = Depends(get_optional_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Upcoming open mats across all active gyms, soonest first. One-time
+    events that already happened are hidden; weekly ones are always
+    upcoming. `sport` matches the gym's offered sports."""
+    repo = OpenMatRepository(db)
+    now = datetime.now(timezone.utc)
+    needle = q.lower() if q else None
+
+    dated = []
+    for om in await repo.list_candidates():
+        nxt = next_open_mat_occurrence(om, now)
+        if nxt is None:
+            continue
+        if sport and sport not in ((om.gym.sports if om.gym else None) or []):
+            continue
+        if needle:
+            haystack = " ".join(filter(None, [
+                om.title, om.description, om.location_override,
+                om.gym.name if om.gym else None, om.gym.location if om.gym else None,
+            ])).lower()
+            if needle not in haystack:
+                continue
+        dated.append((nxt, om))
+
+    dated.sort(key=lambda pair: (pair[0], pair[1].id))
+    page = [om for _, om in dated[skip: skip + limit]]
+    uid = current_user.id if current_user else None
+    return [await _to_open_mat_response(om, repo, uid) for om in page]
+
+
 @router.get("/{open_mat_id}", response_model=OpenMatResponse)
 async def get_open_mat(
     open_mat_id: int,
+    current_user: Optional[User] = Depends(get_optional_user),
     db: AsyncSession = Depends(get_db),
 ):
     """Public — no auth required, same as GET /gyms/{id} and GET
-    /users/{username}. is_rsvped_by_me is always False for anonymous
-    viewers since there's no current_user to check against."""
+    /users/{username}. is_rsvped_by_me is False for anonymous viewers;
+    with a valid token it reflects the caller's RSVP."""
     repo = OpenMatRepository(db)
     open_mat = await repo.get_with_gym(open_mat_id)
     if not open_mat:
         raise HTTPException(status_code=404, detail="Open mat not found")
-    return await _to_open_mat_response(open_mat, repo, None)
+    return await _to_open_mat_response(open_mat, repo, current_user.id if current_user else None)
 
 
 @router.post("/{open_mat_id}/rsvp", response_model=OpenMatRSVPResponse, status_code=status.HTTP_201_CREATED)
