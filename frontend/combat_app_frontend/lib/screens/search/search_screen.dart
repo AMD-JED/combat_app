@@ -12,6 +12,7 @@ import '../../models/open_mat_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/search_provider.dart';
 import '../../providers/sports_provider.dart';
+import '../sparring/sparring_request_sheet.dart';
 import 'widgets/directory_cards.dart';
 import 'widgets/search_helpers.dart';
 
@@ -248,7 +249,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           result: a,
           isMe: a.user.id == myId,
           onOpenProfile: () => context.push('/u/${a.user.username}'),
-          onChallenge: () => openChatWith(context, a.user, challenge: true),
+          onChallenge: () => showSparringRequestSheet(context, a.user),
           onMessage: () => openChatWith(context, a.user),
         ),
       ));

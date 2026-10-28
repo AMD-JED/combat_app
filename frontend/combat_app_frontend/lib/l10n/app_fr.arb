@@ -285,5 +285,51 @@
   "athleteMatch": "Match {score}/3",
   "sportNameCombat": "Sports de combat",
   "sportNameFootball": "Football",
-  "sportNameRunning": "Course à pied"
+  "sportNameRunning": "Course à pied",
+  "sparringTitle": "Sparring",
+  "sparringIncomingTab": "Reçues",
+  "sparringOutgoingTab": "Envoyées",
+  "sparringEmptyIncoming": "Aucune demande de sparring reçue pour l'instant.",
+  "sparringEmptyOutgoing": "Vous n'avez envoyé aucune demande. Lancez un défi depuis la recherche.",
+  "sparringStatusPending": "En attente",
+  "sparringStatusAccepted": "Acceptée",
+  "sparringStatusDeclined": "Refusée",
+  "sparringStatusCancelled": "Annulée",
+  "sparringStatusCompleted": "Terminée",
+  "sparringActionAccept": "Accepter",
+  "sparringActionDecline": "Refuser",
+  "sparringActionCancel": "Annuler la demande",
+  "sparringActionComplete": "Marquer comme terminée",
+  "sparringChallengeTitle": "Défier {name}",
+  "@sparringChallengeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sparringGymLabel": "Salle (facultatif)",
+  "sparringNoGym": "Aucune salle",
+  "sparringPlaceLabel": "Lieu",
+  "sparringDateLabel": "Date",
+  "sparringPickDate": "Choisir une date",
+  "sparringPickTime": "Choisir une heure",
+  "sparringMessageLabel": "Message (facultatif)",
+  "sparringSend": "ENVOYER LA DEMANDE",
+  "sparringSent": "Demande de sparring envoyée",
+  "sparringPostAction": "Publier à la communauté",
+  "sparringPostTitle": "Trouver un partenaire",
+  "sparringPostSubtitle": "Votre annonce est publiée dans le fil pour que chacun puisse répondre.",
+  "sparringPostHeadline": "Je cherche un partenaire de sparring !",
+  "sparringDisciplineLabel": "Discipline",
+  "sparringLevelLabel": "Niveau",
+  "sparringWeightLabel": "Poids",
+  "sparringNotesLabel": "Notes",
+  "sparringLevelBeginner": "Débutant",
+  "sparringLevelIntermediate": "Intermédiaire",
+  "sparringLevelAdvanced": "Avancé",
+  "sparringLevelPro": "Pro",
+  "sparringPostSubmit": "PUBLIER L'ANNONCE",
+  "sparringPostTooLong": "L'annonce est trop longue.",
+  "sparringInboxTooltip": "Demandes de sparring"
 }

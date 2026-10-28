@@ -75,6 +75,10 @@ class ApiConfig {
   static String groupSessionById(int id) => '/group-sessions/$id';
   static String groupSessionJoin(int id) => '/group-sessions/$id/join';
   static const String sparringSuggestions = '/sparring/suggestions';
+  static const String sparringRequests = '/sparring/requests';
+  static const String sparringIncoming = '/sparring/requests/incoming';
+  static const String sparringOutgoing = '/sparring/requests/outgoing';
+  static String sparringRespond(int id) => '/sparring/requests/$id/respond';
 
   // Posts
   static const String postsFeed = '/posts/feed';

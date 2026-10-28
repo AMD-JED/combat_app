@@ -285,5 +285,51 @@
   "athleteMatch": "توافق {score}/3",
   "sportNameCombat": "رياضات قتالية",
   "sportNameFootball": "كرة القدم",
-  "sportNameRunning": "الجري"
+  "sportNameRunning": "الجري",
+  "sparringTitle": "السبارينغ",
+  "sparringIncomingTab": "الواردة",
+  "sparringOutgoingTab": "المرسلة",
+  "sparringEmptyIncoming": "لا توجد طلبات سبارينغ واردة بعد.",
+  "sparringEmptyOutgoing": "لم ترسل أي طلب بعد. تحدَّ أحدهم من شاشة البحث.",
+  "sparringStatusPending": "قيد الانتظار",
+  "sparringStatusAccepted": "مقبول",
+  "sparringStatusDeclined": "مرفوض",
+  "sparringStatusCancelled": "ملغى",
+  "sparringStatusCompleted": "مكتمل",
+  "sparringActionAccept": "قبول",
+  "sparringActionDecline": "رفض",
+  "sparringActionCancel": "إلغاء الطلب",
+  "sparringActionComplete": "تمّت الجلسة",
+  "sparringChallengeTitle": "تحدَّ {name}",
+  "@sparringChallengeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sparringGymLabel": "النادي (اختياري)",
+  "sparringNoGym": "بدون نادٍ",
+  "sparringPlaceLabel": "المكان",
+  "sparringDateLabel": "التاريخ",
+  "sparringPickDate": "اختر التاريخ",
+  "sparringPickTime": "اختر الوقت",
+  "sparringMessageLabel": "رسالة (اختياري)",
+  "sparringSend": "إرسال الطلب",
+  "sparringSent": "تم إرسال طلب السبارينغ",
+  "sparringPostAction": "نشر للمجتمع",
+  "sparringPostTitle": "ابحث عن شريك سبارينغ",
+  "sparringPostSubtitle": "يُنشر إعلانك في الخلاصة ليتمكن أي شخص من الرد.",
+  "sparringPostHeadline": "أبحث عن شريك سبارينغ!",
+  "sparringDisciplineLabel": "الاختصاص",
+  "sparringLevelLabel": "المستوى",
+  "sparringWeightLabel": "الوزن",
+  "sparringNotesLabel": "ملاحظات",
+  "sparringLevelBeginner": "مبتدئ",
+  "sparringLevelIntermediate": "متوسط",
+  "sparringLevelAdvanced": "متقدم",
+  "sparringLevelPro": "محترف",
+  "sparringPostSubmit": "نشر الإعلان",
+  "sparringPostTooLong": "الإعلان طويل جدًا.",
+  "sparringInboxTooltip": "طلبات السبارينغ"
 }

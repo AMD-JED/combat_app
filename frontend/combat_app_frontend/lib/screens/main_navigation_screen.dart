@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/conversations_provider.dart';
+import '../providers/sparring_provider.dart';
 import '../providers/sports_provider.dart';
 import 'feed/feed_screen.dart';
 import 'messages/conversations_screen.dart';
@@ -30,6 +31,8 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen> {
     // Load the conversation list once at startup so the unread badge is
     // accurate even before the person opens the Messages tab.
     Future.microtask(() => ref.read(conversationsProvider.notifier).fetchConversations());
+    // Pending sparring requests drive the badge on the feed header icon.
+    Future.microtask(() => ref.read(sparringInboxProvider.notifier).load());
     // Load sport profiles so the app can tint itself with the user's
     // primary sport accent (see currentSportAccentProvider).
     Future.microtask(() => ref.read(sportProfilesProvider.notifier).fetchMyProfiles());

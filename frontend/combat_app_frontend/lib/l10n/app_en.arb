@@ -423,5 +423,51 @@
   },
   "sportNameCombat": "Combat sports",
   "sportNameFootball": "Football",
-  "sportNameRunning": "Running"
+  "sportNameRunning": "Running",
+  "sparringTitle": "Sparring",
+  "sparringIncomingTab": "Received",
+  "sparringOutgoingTab": "Sent",
+  "sparringEmptyIncoming": "No sparring requests received yet.",
+  "sparringEmptyOutgoing": "You haven't sent any sparring request yet. Challenge someone from Search.",
+  "sparringStatusPending": "Pending",
+  "sparringStatusAccepted": "Accepted",
+  "sparringStatusDeclined": "Declined",
+  "sparringStatusCancelled": "Cancelled",
+  "sparringStatusCompleted": "Done",
+  "sparringActionAccept": "Accept",
+  "sparringActionDecline": "Decline",
+  "sparringActionCancel": "Cancel request",
+  "sparringActionComplete": "Mark as done",
+  "sparringChallengeTitle": "Challenge {name}",
+  "@sparringChallengeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sparringGymLabel": "Gym (optional)",
+  "sparringNoGym": "No gym",
+  "sparringPlaceLabel": "Place",
+  "sparringDateLabel": "Date",
+  "sparringPickDate": "Pick a date",
+  "sparringPickTime": "Pick a time",
+  "sparringMessageLabel": "Message (optional)",
+  "sparringSend": "SEND REQUEST",
+  "sparringSent": "Sparring request sent",
+  "sparringPostAction": "Post to community",
+  "sparringPostTitle": "Find a sparring partner",
+  "sparringPostSubtitle": "Your announcement is published on the feed so anyone can answer.",
+  "sparringPostHeadline": "Looking for a sparring partner!",
+  "sparringDisciplineLabel": "Discipline",
+  "sparringLevelLabel": "Level",
+  "sparringWeightLabel": "Weight",
+  "sparringNotesLabel": "Notes",
+  "sparringLevelBeginner": "Beginner",
+  "sparringLevelIntermediate": "Intermediate",
+  "sparringLevelAdvanced": "Advanced",
+  "sparringLevelPro": "Pro",
+  "sparringPostSubmit": "PUBLISH ANNOUNCEMENT",
+  "sparringPostTooLong": "The announcement is too long.",
+  "sparringInboxTooltip": "Sparring requests"
 }

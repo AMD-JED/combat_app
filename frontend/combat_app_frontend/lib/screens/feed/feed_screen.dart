@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../providers/post_provider.dart';
+import '../../providers/sparring_provider.dart';
 import '../../providers/sports_provider.dart';
 import '../../providers/stories_provider.dart';
 import '../stories/widgets/stories_rail.dart';
@@ -20,6 +22,7 @@ class FeedScreen extends ConsumerWidget {
     final accent = theme.colorScheme.primary;
     final sportIcon = ref.watch(currentSportAccentProvider).icon;
     final posts = feedState.posts;
+    final pendingSparring = ref.watch(sparringInboxProvider.select((s) => s.pendingIncoming));
 
     Widget body;
     if (feedState.isLoading && posts.isEmpty) {
@@ -78,10 +81,20 @@ class FeedScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton(
+            tooltip: l10n.sparringInboxTooltip,
+            icon: Badge(
+              isLabelVisible: pendingSparring > 0,
+              label: Text('$pendingSparring'),
+              child: Icon(Icons.sports_mma_outlined, color: theme.colorScheme.onSurfaceVariant),
+            ),
+            onPressed: () => context.push('/sparring'),
+          ),
+          IconButton(
             icon: Icon(Icons.refresh, color: theme.colorScheme.onSurfaceVariant),
             onPressed: () {
               ref.read(feedProvider.notifier).fetchFeed();
               ref.read(storiesProvider.notifier).fetch();
+              ref.read(sparringInboxProvider.notifier).load();
             },
           ),
         ],
