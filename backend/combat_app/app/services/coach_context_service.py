@@ -27,9 +27,24 @@ _SESSION_TYPE_LABELS = {
 }
 
 
-async def build_user_context(user: User, db) -> str:
+# The prompt below is written in Arabic, which made the model answer in
+# Arabic whatever the app language was. This closing instruction, written in
+# the target language, is what actually fixes the reply language.
+_LANGUAGE_DIRECTIVES = {
+    "ar": "أجب دائمًا باللغة العربية.",
+    "fr": "Réponds toujours en français, même si les instructions ci-dessus sont en arabe.",
+    "en": "Always answer in English, even though the instructions above are written in Arabic.",
+}
+_DEFAULT_LANGUAGE_DIRECTIVE = (
+    "Answer in the same language as the athlete's latest message, "
+    "even though the instructions above are written in Arabic."
+)
+
+
+async def build_user_context(user: User, db, language: str | None = None) -> str:
     """Builds the system-prompt text for one user. `db` is the active
-    AsyncSession for the current request."""
+    AsyncSession for the current request. `language` ("ar"/"fr"/"en") is the
+    app's UI language; the coach is told to answer in it."""
     lines: list[str] = [
         "أنت 'AI Coach' داخل تطبيق Athletes Hub، مدرب رياضات قتالية ذكي ومساعد.",
         "أجب بإيجاز ووضوح، بنبرة مشجعة وعملية، واستند إلى البيانات الفعلية التالية عن الرياضي عند إعطاء نصائح:",
@@ -81,5 +96,7 @@ async def build_user_context(user: User, db) -> str:
         "\nإذا كانت البيانات أعلاه غير كافية للإجابة بدقة، وضّح ذلك للرياضي واقترح عليه "
         "تسجيل جلسة تدريب أو إكمال ملفه الرياضي."
     )
+
+    lines.append("\n" + _LANGUAGE_DIRECTIVES.get(language or "", _DEFAULT_LANGUAGE_DIRECTIVE))
 
     return "\n".join(lines)

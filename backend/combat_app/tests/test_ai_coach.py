@@ -122,3 +122,48 @@ async def test_chat_returns_503_when_provider_misconfigured(client: AsyncClient,
         "/api/v1/ai-coach/chat", json={"message": "hello"}, headers=auth_headers(token)
     )
     assert resp.status_code == 503
+
+
+@pytest.mark.asyncio
+async def test_chat_tells_the_coach_to_answer_in_the_app_language(client: AsyncClient, monkeypatch):
+    captured = {}
+
+    async def capture(system_context, history, user_message):
+        captured["ctx"] = system_context
+        return "ok"
+
+    monkeypatch.setattr(gemini_service, "generate_coach_reply", capture)
+    token = await register_and_login(client, "lang@test.com", "lang_user")
+
+    for code, needle in (("en", "Always answer in English"), ("fr", "Réponds toujours en français"), ("ar", "أجب دائمًا باللغة العربية")):
+        resp = await client.post(
+            "/api/v1/ai-coach/chat",
+            json={"message": "hello", "language": code},
+            headers=auth_headers(token),
+        )
+        assert resp.status_code == 200, resp.text
+        assert needle in captured["ctx"]
+
+
+@pytest.mark.asyncio
+async def test_chat_without_language_follows_the_message_language(client: AsyncClient, monkeypatch):
+    captured = {}
+
+    async def capture(system_context, history, user_message):
+        captured["ctx"] = system_context
+        return "ok"
+
+    monkeypatch.setattr(gemini_service, "generate_coach_reply", capture)
+    token = await register_and_login(client, "nolang@test.com", "nolang_user")
+    resp = await client.post("/api/v1/ai-coach/chat", json={"message": "salut"}, headers=auth_headers(token))
+    assert resp.status_code == 200, resp.text
+    assert "same language as the athlete's latest message" in captured["ctx"]
+
+
+@pytest.mark.asyncio
+async def test_chat_rejects_unknown_language(client: AsyncClient):
+    token = await register_and_login(client, "badlang@test.com", "badlang_user")
+    resp = await client.post(
+        "/api/v1/ai-coach/chat", json={"message": "hi", "language": "xx"}, headers=auth_headers(token)
+    )
+    assert resp.status_code == 422

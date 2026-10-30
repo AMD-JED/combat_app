@@ -1,6 +1,6 @@
 import enum
 from datetime import datetime
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -52,6 +52,9 @@ class AICoachChatRequest(BaseModel):
     # If omitted, a new conversation is created automatically.
     conversation_id: Optional[int] = None
     message: str = Field(..., min_length=1, max_length=4000)
+    # UI language of the app ("ar" | "fr" | "en"). The coach answers in it.
+    # Omitted -> the coach follows the language of the athlete's message.
+    language: Optional[Literal["ar", "fr", "en"]] = None
 
 
 class AICoachChatResponse(BaseModel):

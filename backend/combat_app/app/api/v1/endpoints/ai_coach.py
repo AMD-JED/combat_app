@@ -44,7 +44,7 @@ async def chat_with_coach(
 
     user_message = await repo.add_message(conversation.id, role="user", content=payload.message)
 
-    system_context = await build_user_context(current_user, db)
+    system_context = await build_user_context(current_user, db, language=payload.language)
 
     try:
         reply_text = await gemini_service.generate_coach_reply(
