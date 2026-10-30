@@ -5,6 +5,7 @@ import '../models/reminder_model.dart';
 import '../models/training_session_model.dart';
 import '../services/reminder_service.dart';
 import '../services/training_service.dart';
+import 'auth_provider.dart';
 
 class TrainingState {
   final List<TrainingSessionModel> sessions; // newest first
@@ -138,4 +139,8 @@ class TrainingNotifier extends StateNotifier<TrainingState> {
 }
 
 final trainingProvider =
-    StateNotifierProvider<TrainingNotifier, TrainingState>((ref) => TrainingNotifier());
+    StateNotifierProvider<TrainingNotifier, TrainingState>((ref) {
+  // Fresh (empty) state per account: rebuilt whenever the signed-in user changes.
+  ref.watch(authProvider.select((s) => s.user?.id));
+  return TrainingNotifier();
+});

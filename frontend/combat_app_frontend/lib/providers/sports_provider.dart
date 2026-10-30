@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/theme.dart';
 import '../models/sport_model.dart';
 import '../services/sports_service.dart';
+import 'auth_provider.dart';
 
 /// Full catalog of sports available on the platform (`GET /sports/`).
 /// Public endpoint — safe to fetch before login (used by the register
@@ -81,6 +82,8 @@ class SportProfilesNotifier extends StateNotifier<SportProfilesState> {
 
 final sportProfilesProvider =
     StateNotifierProvider<SportProfilesNotifier, SportProfilesState>((ref) {
+  // Fresh (empty) state per account: rebuilt whenever the signed-in user changes.
+  ref.watch(authProvider.select((s) => s.user?.id));
   return SportProfilesNotifier();
 });
 

@@ -3,6 +3,7 @@ import 'package:image_picker/image_picker.dart';
 import '../models/comment_model.dart';
 import '../models/post_model.dart';
 import '../services/post_service.dart';
+import 'auth_provider.dart';
 
 class FeedState {
   final List<PostModel> posts;
@@ -219,5 +220,7 @@ class FeedNotifier extends StateNotifier<FeedState> {
 }
 
 final feedProvider = StateNotifierProvider<FeedNotifier, FeedState>((ref) {
+  // Fresh (empty) state per account: rebuilt whenever the signed-in user changes.
+  ref.watch(authProvider.select((s) => s.user?.id));
   return FeedNotifier();
 });

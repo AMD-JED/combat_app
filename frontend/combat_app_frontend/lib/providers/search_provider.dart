@@ -10,6 +10,7 @@ import '../services/gym_service.dart';
 import '../services/open_mat_service.dart';
 import '../services/sparring_service.dart';
 import '../services/user_service.dart';
+import 'auth_provider.dart';
 
 enum SearchCategory { all, gyms, sessions, openMats, athletes }
 
@@ -227,4 +228,8 @@ class SearchNotifier extends StateNotifier<SearchState> {
   }
 }
 
-final searchProvider = StateNotifierProvider<SearchNotifier, SearchState>((ref) => SearchNotifier());
+final searchProvider = StateNotifierProvider<SearchNotifier, SearchState>((ref) {
+  // Fresh (empty) state per account: rebuilt whenever the signed-in user changes.
+  ref.watch(authProvider.select((s) => s.user?.id));
+  return SearchNotifier();
+});

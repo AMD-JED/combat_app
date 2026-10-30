@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/api_exception.dart';
 import '../models/notification_model.dart';
 import '../services/notification_service.dart';
+import 'auth_provider.dart';
 
 class NotificationsState {
   final List<NotificationModel> items;
@@ -105,4 +106,8 @@ class NotificationsNotifier extends StateNotifier<NotificationsState> {
 }
 
 final notificationsProvider =
-    StateNotifierProvider<NotificationsNotifier, NotificationsState>((ref) => NotificationsNotifier());
+    StateNotifierProvider<NotificationsNotifier, NotificationsState>((ref) {
+  // Fresh (empty) state per account: rebuilt whenever the signed-in user changes.
+  ref.watch(authProvider.select((s) => s.user?.id));
+  return NotificationsNotifier();
+});

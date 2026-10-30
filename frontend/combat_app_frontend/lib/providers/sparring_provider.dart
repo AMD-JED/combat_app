@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/api_exception.dart';
 import '../models/sparring_request_model.dart';
 import '../services/sparring_service.dart';
+import 'auth_provider.dart';
 
 class SparringInboxState {
   final List<SparringRequestModel> incoming;
@@ -71,4 +72,8 @@ class SparringInboxNotifier extends StateNotifier<SparringInboxState> {
 }
 
 final sparringInboxProvider =
-    StateNotifierProvider<SparringInboxNotifier, SparringInboxState>((ref) => SparringInboxNotifier());
+    StateNotifierProvider<SparringInboxNotifier, SparringInboxState>((ref) {
+  // Fresh (empty) state per account: rebuilt whenever the signed-in user changes.
+  ref.watch(authProvider.select((s) => s.user?.id));
+  return SparringInboxNotifier();
+});

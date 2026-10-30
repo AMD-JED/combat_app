@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/api_exception.dart';
 import '../models/coach_model.dart';
 import '../services/coach_service.dart';
+import 'auth_provider.dart';
 
 class CoachState {
   final int? conversationId;
@@ -120,4 +121,8 @@ class CoachNotifier extends StateNotifier<CoachState> {
   }
 }
 
-final coachProvider = StateNotifierProvider<CoachNotifier, CoachState>((ref) => CoachNotifier());
+final coachProvider = StateNotifierProvider<CoachNotifier, CoachState>((ref) {
+  // Fresh (empty) state per account: rebuilt whenever the signed-in user changes.
+  ref.watch(authProvider.select((s) => s.user?.id));
+  return CoachNotifier();
+});
