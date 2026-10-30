@@ -529,5 +529,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "trainingTitle": "Training",
+  "trainingSessionsTab": "Sessions",
+  "trainingRemindersTab": "Reminders",
+  "trainingLogAction": "Log session",
+  "trainingUpcoming": "Upcoming",
+  "trainingHistory": "History",
+  "trainingEmpty": "No sessions yet. Log your first workout or plan one.",
+  "trainingDeleteTitle": "Delete session?",
+  "trainingDeleteBody": "This session and its reminders will be removed.",
+  "trainingMinutes": "{minutes} min",
+  "@trainingMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingIntensityValue": "Intensity {value}/5",
+  "@trainingIntensityValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingLogTitle": "Log a session",
+  "trainingTypeLabel": "Type",
+  "trainingDurationLabel": "Duration (minutes)",
+  "trainingIntensityLabel": "Intensity (1 light – 5 hard)",
+  "trainingNotesLabel": "Notes",
+  "trainingDurationError": "Enter a duration between 1 and 1440 minutes.",
+  "trainingPlannedHint": "This date is in the future: the session will be planned and you can set a reminder.",
+  "trainingShareToFeed": "Share to the feed",
+  "trainingSaveAction": "SAVE SESSION",
+  "trainingPlanAction": "PLAN SESSION",
+  "trainingSaved": "Session saved",
+  "trainingSavedNotShared": "Session saved, but sharing to the feed failed",
+  "trainingOpenLog": "Training log",
+  "trainingOpenLogSubtitle": "Log, plan and set reminders",
+  "coachOpen": "AI Coach",
+  "coachOpenSubtitle": "Ask your training coach",
+  "remindersEmpty": "No reminders. Plan a session, then tap the bell on it.",
+  "reminderSetTooltip": "Set a reminder",
+  "reminderSheetTitle": "Remind me",
+  "reminderManageHint": "Manage existing reminders in the Reminders tab.",
+  "reminderSaved": "Reminder set",
+  "reminderSent": "Sent",
+  "reminderSessionUnknown": "Session",
+  "reminderLeadExact": "At start time",
+  "reminderLead15m": "15 minutes before",
+  "reminderLead30m": "30 minutes before",
+  "reminderLead1h": "1 hour before",
+  "reminderLead2h": "2 hours before",
+  "reminderLead1d": "1 day before",
+  "coachTitle": "AI Coach",
+  "coachHint": "Ask your coach...",
+  "coachHistory": "Past conversations",
+  "coachNewChat": "New conversation",
+  "coachHistoryEmpty": "No past conversations yet.",
+  "coachWelcomeTitle": "Your AI training coach",
+  "coachWelcomeBody": "Ask about your training, recovery, technique or planning. The coach knows your recent sessions.",
+  "coachSuggestion1": "Analyze my last sessions",
+  "coachSuggestion2": "Build me a plan for next week",
+  "coachSuggestion3": "How should I recover after a hard sparring day?"
 }

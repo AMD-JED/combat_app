@@ -391,5 +391,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "trainingTitle": "التدريب",
+  "trainingSessionsTab": "الحصص",
+  "trainingRemindersTab": "التذكيرات",
+  "trainingLogAction": "تسجيل حصة",
+  "trainingUpcoming": "القادمة",
+  "trainingHistory": "السجل",
+  "trainingEmpty": "لا توجد حصص بعد. سجّل أول تمرين أو خطّط لحصة.",
+  "trainingDeleteTitle": "حذف الحصة؟",
+  "trainingDeleteBody": "ستُحذف هذه الحصة وتذكيراتها.",
+  "trainingMinutes": "{minutes} د",
+  "@trainingMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingIntensityValue": "الشدة {value}/5",
+  "@trainingIntensityValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingLogTitle": "تسجيل حصة",
+  "trainingTypeLabel": "النوع",
+  "trainingDurationLabel": "المدة (دقائق)",
+  "trainingIntensityLabel": "الشدة (1 خفيفة – 5 شديدة)",
+  "trainingNotesLabel": "ملاحظات",
+  "trainingDurationError": "أدخل مدة بين 1 و1440 دقيقة.",
+  "trainingPlannedHint": "هذا التاريخ في المستقبل: ستُخطَّط الحصة ويمكنك ضبط تذكير لها.",
+  "trainingShareToFeed": "النشر في الخلاصة",
+  "trainingSaveAction": "حفظ الحصة",
+  "trainingPlanAction": "تخطيط الحصة",
+  "trainingSaved": "تم حفظ الحصة",
+  "trainingSavedNotShared": "تم حفظ الحصة لكن فشل النشر في الخلاصة",
+  "trainingOpenLog": "سجل التدريب",
+  "trainingOpenLogSubtitle": "سجّل وخطّط واضبط التذكيرات",
+  "coachOpen": "المدرب الذكي",
+  "coachOpenSubtitle": "اسأل مدربك الذكي",
+  "remindersEmpty": "لا توجد تذكيرات. خطّط لحصة ثم اضغط على الجرس.",
+  "reminderSetTooltip": "ضبط تذكير",
+  "reminderSheetTitle": "ذكّرني",
+  "reminderManageHint": "أدِر التذكيرات الحالية من تبويب التذكيرات.",
+  "reminderSaved": "تم ضبط التذكير",
+  "reminderSent": "أُرسل",
+  "reminderSessionUnknown": "حصة",
+  "reminderLeadExact": "عند وقت البدء",
+  "reminderLead15m": "قبل 15 دقيقة",
+  "reminderLead30m": "قبل 30 دقيقة",
+  "reminderLead1h": "قبل ساعة",
+  "reminderLead2h": "قبل ساعتين",
+  "reminderLead1d": "قبل يوم",
+  "coachTitle": "المدرب الذكي",
+  "coachHint": "اسأل مدربك...",
+  "coachHistory": "المحادثات السابقة",
+  "coachNewChat": "محادثة جديدة",
+  "coachHistoryEmpty": "لا توجد محادثات سابقة بعد.",
+  "coachWelcomeTitle": "مدرب التدريب الذكي",
+  "coachWelcomeBody": "اسأل عن تدريبك أو التعافي أو التقنية أو التخطيط. المدرب يطّلع على حصصك الأخيرة.",
+  "coachSuggestion1": "حلّل حصصي الأخيرة",
+  "coachSuggestion2": "ضع لي خطة للأسبوع القادم",
+  "coachSuggestion3": "كيف أتعافى بعد يوم سبارينغ شاق؟"
 }

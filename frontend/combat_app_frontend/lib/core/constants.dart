@@ -99,8 +99,14 @@ class ApiConfig {
   static String openConversation(int userId) =>
       '/messages/conversations/$userId';
 
-  // Training (read-only: recent sessions for the profile screen)
+  // Training log, session reminders and AI Coach
   static const String trainingSessions = '/training/sessions';
+  static String trainingSessionById(int id) => '/training/sessions/$id';
+  static const String reminders = '/reminders/';
+  static String reminderById(int id) => '/reminders/$id';
+  static const String coachChat = '/ai-coach/chat';
+  static const String coachConversations = '/ai-coach/conversations';
+  static String coachConversationById(int id) => '/ai-coach/conversations/$id';
   static String conversationMessages(int conversationId) =>
       '/messages/conversations/$conversationId/messages';
   static String markConversationRead(int conversationId) =>

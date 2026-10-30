@@ -391,5 +391,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "trainingTitle": "Entraînement",
+  "trainingSessionsTab": "Séances",
+  "trainingRemindersTab": "Rappels",
+  "trainingLogAction": "Ajouter une séance",
+  "trainingUpcoming": "À venir",
+  "trainingHistory": "Historique",
+  "trainingEmpty": "Aucune séance. Enregistrez votre premier entraînement ou planifiez-en un.",
+  "trainingDeleteTitle": "Supprimer la séance ?",
+  "trainingDeleteBody": "Cette séance et ses rappels seront supprimés.",
+  "trainingMinutes": "{minutes} min",
+  "@trainingMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingIntensityValue": "Intensité {value}/5",
+  "@trainingIntensityValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingLogTitle": "Enregistrer une séance",
+  "trainingTypeLabel": "Type",
+  "trainingDurationLabel": "Durée (minutes)",
+  "trainingIntensityLabel": "Intensité (1 légère – 5 difficile)",
+  "trainingNotesLabel": "Notes",
+  "trainingDurationError": "Saisissez une durée entre 1 et 1440 minutes.",
+  "trainingPlannedHint": "Cette date est dans le futur : la séance sera planifiée et vous pourrez ajouter un rappel.",
+  "trainingShareToFeed": "Partager dans le fil",
+  "trainingSaveAction": "ENREGISTRER LA SÉANCE",
+  "trainingPlanAction": "PLANIFIER LA SÉANCE",
+  "trainingSaved": "Séance enregistrée",
+  "trainingSavedNotShared": "Séance enregistrée, mais le partage dans le fil a échoué",
+  "trainingOpenLog": "Journal d'entraînement",
+  "trainingOpenLogSubtitle": "Enregistrer, planifier et être rappelé",
+  "coachOpen": "Coach IA",
+  "coachOpenSubtitle": "Posez vos questions à votre coach",
+  "remindersEmpty": "Aucun rappel. Planifiez une séance, puis touchez la cloche.",
+  "reminderSetTooltip": "Ajouter un rappel",
+  "reminderSheetTitle": "Me rappeler",
+  "reminderManageHint": "Gérez les rappels existants dans l'onglet Rappels.",
+  "reminderSaved": "Rappel ajouté",
+  "reminderSent": "Envoyé",
+  "reminderSessionUnknown": "Séance",
+  "reminderLeadExact": "À l'heure de début",
+  "reminderLead15m": "15 minutes avant",
+  "reminderLead30m": "30 minutes avant",
+  "reminderLead1h": "1 heure avant",
+  "reminderLead2h": "2 heures avant",
+  "reminderLead1d": "1 jour avant",
+  "coachTitle": "Coach IA",
+  "coachHint": "Posez une question à votre coach...",
+  "coachHistory": "Conversations passées",
+  "coachNewChat": "Nouvelle conversation",
+  "coachHistoryEmpty": "Aucune conversation pour l'instant.",
+  "coachWelcomeTitle": "Votre coach d'entraînement IA",
+  "coachWelcomeBody": "Posez vos questions sur l'entraînement, la récupération, la technique ou la planification. Le coach connaît vos séances récentes.",
+  "coachSuggestion1": "Analyse mes dernières séances",
+  "coachSuggestion2": "Prépare-moi un plan pour la semaine prochaine",
+  "coachSuggestion3": "Comment récupérer après une grosse journée de sparring ?"
 }

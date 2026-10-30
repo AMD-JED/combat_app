@@ -8,7 +8,10 @@ import 'screens/auth/login_screen.dart';
 import 'screens/auth/register_screen.dart';
 import 'screens/main_navigation_screen.dart';
 import 'screens/feed/create_post_screen.dart';
+import 'screens/coach/coach_screen.dart';
 import 'screens/gyms/gym_detail_screen.dart';
+import 'screens/training/training_log_screen.dart';
+import 'screens/training/training_screen.dart';
 import 'screens/notifications/notifications_screen.dart';
 import 'screens/sparring/sparring_post_screen.dart';
 import 'screens/sparring/sparring_requests_screen.dart';
@@ -89,6 +92,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           );
         },
       ),
+      GoRoute(path: '/training', builder: (context, state) => const TrainingScreen()),
+      GoRoute(path: '/training/log', builder: (context, state) => const TrainingLogScreen()),
+      GoRoute(path: '/coach', builder: (context, state) => const CoachScreen()),
       GoRoute(path: '/notifications', builder: (context, state) => const NotificationsScreen()),
       GoRoute(path: '/sparring', builder: (context, state) => const SparringRequestsScreen()),
       GoRoute(path: '/sparring/post', builder: (context, state) => const SparringPostScreen()),

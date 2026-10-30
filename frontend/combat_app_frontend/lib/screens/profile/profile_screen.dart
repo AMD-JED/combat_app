@@ -266,6 +266,28 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           const SizedBox(height: 24),
 
           // ---------------------------------------------- recent sessions
+          Row(
+            children: [
+              Expanded(
+                child: _ToolCard(
+                  icon: Icons.fitness_center,
+                  title: l10n.trainingOpenLog,
+                  subtitle: l10n.trainingOpenLogSubtitle,
+                  onTap: () => context.push('/training'),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _ToolCard(
+                  icon: Icons.smart_toy_outlined,
+                  title: l10n.coachOpen,
+                  subtitle: l10n.coachOpenSubtitle,
+                  onTap: () => context.push('/coach'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
           Text(l10n.recentSessionsTitle,
               style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 10),
@@ -462,6 +484,45 @@ class _IntensityDots extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+
+/// Entry card to the Training log / AI Coach from the own profile.
+class _ToolCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  const _ToolCard({required this.icon, required this.title, required this.subtitle, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final accent = theme.colorScheme.primary;
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: theme.cardTheme.color,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: theme.dividerColor),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: accent),
+            const SizedBox(height: 8),
+            Text(title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 2),
+            Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ],
+        ),
+      ),
     );
   }
 }

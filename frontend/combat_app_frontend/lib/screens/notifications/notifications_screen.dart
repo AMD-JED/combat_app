@@ -81,8 +81,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       case 'reaction':
       case 'comment':
         if (actor != null) context.push('/u/${actor.username}');
+      case 'session_reminder':
+        context.push('/training');
       default:
-        break; // reminders: no destination until the Training screen exists
+        break;
     }
   }
 
