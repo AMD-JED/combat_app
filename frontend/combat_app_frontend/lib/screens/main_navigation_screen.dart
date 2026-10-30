@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/conversations_provider.dart';
+import '../providers/notifications_provider.dart';
 import '../providers/sparring_provider.dart';
 import '../providers/sports_provider.dart';
 import 'feed/feed_screen.dart';
@@ -18,7 +19,7 @@ class MainNavigationScreen extends ConsumerStatefulWidget {
   ConsumerState<MainNavigationScreen> createState() => _MainNavigationScreenState();
 }
 
-class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen> {
+class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen> with WidgetsBindingObserver {
   int _selectedIndex = 0;
 
   // Tab indexes — keep in sync with the NavigationDestinations below.
@@ -28,6 +29,8 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    Future.microtask(() => ref.read(notificationsProvider.notifier).refreshCount());
     // Load the conversation list once at startup so the unread badge is
     // accurate even before the person opens the Messages tab.
     Future.microtask(() => ref.read(conversationsProvider.notifier).fetchConversations());
@@ -36,6 +39,21 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen> {
     // Load sport profiles so the app can tint itself with the user's
     // primary sport accent (see currentSportAccentProvider).
     Future.microtask(() => ref.read(sportProfilesProvider.notifier).fetchMyProfiles());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// No FCM yet: refresh the badges whenever the app comes back to the front.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      ref.read(notificationsProvider.notifier).refreshCount();
+      ref.read(sparringInboxProvider.notifier).load();
+    }
   }
 
   @override

@@ -331,5 +331,65 @@
   "sparringLevelPro": "Pro",
   "sparringPostSubmit": "PUBLIER L'ANNONCE",
   "sparringPostTooLong": "L'annonce est trop longue.",
-  "sparringInboxTooltip": "Demandes de sparring"
+  "sparringInboxTooltip": "Demandes de sparring",
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAllRead": "Tout marquer comme lu",
+  "notificationsEmpty": "Aucune notification pour l'instant. Réactions, commentaires, demandes de sparring et messages apparaîtront ici.",
+  "notificationsTooltip": "Notifications",
+  "notifReaction": "{name} a réagi à votre publication",
+  "@notifReaction": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifComment": "{name} a commenté votre contenu",
+  "@notifComment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringRequest": "{name} veut faire un sparring avec vous",
+  "@notifSparringRequest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringAccepted": "{name} a accepté votre demande de sparring",
+  "@notifSparringAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringDeclined": "{name} a refusé votre demande de sparring",
+  "@notifSparringDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringUpdated": "{name} a mis à jour votre demande de sparring",
+  "@notifSparringUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMessage": "{name} vous a envoyé un message",
+  "@notifMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

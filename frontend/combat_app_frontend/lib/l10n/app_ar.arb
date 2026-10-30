@@ -331,5 +331,65 @@
   "sparringLevelPro": "محترف",
   "sparringPostSubmit": "نشر الإعلان",
   "sparringPostTooLong": "الإعلان طويل جدًا.",
-  "sparringInboxTooltip": "طلبات السبارينغ"
+  "sparringInboxTooltip": "طلبات السبارينغ",
+  "notificationsTitle": "الإشعارات",
+  "notificationsMarkAllRead": "تعليم الكل كمقروء",
+  "notificationsEmpty": "لا توجد إشعارات بعد. ستظهر هنا التفاعلات والتعليقات وطلبات السبارينغ والرسائل.",
+  "notificationsTooltip": "الإشعارات",
+  "notifReaction": "تفاعل {name} مع منشورك",
+  "@notifReaction": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifComment": "علّق {name} على محتواك",
+  "@notifComment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringRequest": "{name} يريد إجراء سبارينغ معك",
+  "@notifSparringRequest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringAccepted": "قبل {name} طلب السبارينغ الخاص بك",
+  "@notifSparringAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringDeclined": "رفض {name} طلب السبارينغ الخاص بك",
+  "@notifSparringDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringUpdated": "حدّث {name} طلب السبارينغ الخاص بك",
+  "@notifSparringUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMessage": "أرسل لك {name} رسالة",
+  "@notifMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

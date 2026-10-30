@@ -80,6 +80,13 @@ class ApiConfig {
   static const String sparringOutgoing = '/sparring/requests/outgoing';
   static String sparringRespond(int id) => '/sparring/requests/$id/respond';
 
+  // Notifications (v10)
+  static const String notifications = '/notifications/';
+  static const String notificationsUnreadCount = '/notifications/unread-count';
+  static const String notificationsReadAll = '/notifications/read-all';
+  static String notificationRead(int id) => '/notifications/$id/read';
+  static String notificationById(int id) => '/notifications/$id';
+
   // Posts
   static const String postsFeed = '/posts/feed';
   static const String createPost = '/posts/';

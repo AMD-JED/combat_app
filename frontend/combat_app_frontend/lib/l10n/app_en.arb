@@ -469,5 +469,65 @@
   "sparringLevelPro": "Pro",
   "sparringPostSubmit": "PUBLISH ANNOUNCEMENT",
   "sparringPostTooLong": "The announcement is too long.",
-  "sparringInboxTooltip": "Sparring requests"
+  "sparringInboxTooltip": "Sparring requests",
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAllRead": "Mark all as read",
+  "notificationsEmpty": "No notifications yet. Reactions, comments, sparring requests and messages will show up here.",
+  "notificationsTooltip": "Notifications",
+  "notifReaction": "{name} reacted to your post",
+  "@notifReaction": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifComment": "{name} commented on your content",
+  "@notifComment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringRequest": "{name} wants to spar with you",
+  "@notifSparringRequest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringAccepted": "{name} accepted your sparring request",
+  "@notifSparringAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringDeclined": "{name} declined your sparring request",
+  "@notifSparringDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSparringUpdated": "{name} updated your sparring request",
+  "@notifSparringUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMessage": "{name} sent you a message",
+  "@notifMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

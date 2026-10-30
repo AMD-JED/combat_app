@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../providers/notifications_provider.dart';
 import '../../providers/post_provider.dart';
 import '../../providers/sparring_provider.dart';
 import '../../providers/sports_provider.dart';
@@ -22,6 +23,7 @@ class FeedScreen extends ConsumerWidget {
     final accent = theme.colorScheme.primary;
     final sportIcon = ref.watch(currentSportAccentProvider).icon;
     final posts = feedState.posts;
+    final unreadNotifications = ref.watch(notificationsProvider.select((s) => s.unreadCount));
     final pendingSparring = ref.watch(sparringInboxProvider.select((s) => s.pendingIncoming));
 
     Widget body;
@@ -81,6 +83,17 @@ class FeedScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton(
+            tooltip: l10n.notificationsTooltip,
+            icon: Badge(
+              isLabelVisible: unreadNotifications > 0,
+              label: Text(unreadNotifications > 99 ? '99+' : '$unreadNotifications'),
+              child: Icon(Icons.notifications_none, color: theme.colorScheme.onSurfaceVariant),
+            ),
+            onPressed: () => context.push('/notifications').then((_) {
+              ref.read(notificationsProvider.notifier).refreshCount();
+            }),
+          ),
+          IconButton(
             tooltip: l10n.sparringInboxTooltip,
             icon: Badge(
               isLabelVisible: pendingSparring > 0,
@@ -95,6 +108,7 @@ class FeedScreen extends ConsumerWidget {
               ref.read(feedProvider.notifier).fetchFeed();
               ref.read(storiesProvider.notifier).fetch();
               ref.read(sparringInboxProvider.notifier).load();
+              ref.read(notificationsProvider.notifier).refreshCount();
             },
           ),
         ],
