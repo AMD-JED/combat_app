@@ -6,6 +6,7 @@ import '../../models/coach_model.dart';
 import '../../providers/coach_provider.dart';
 import '../feed/widgets/feed_helpers.dart';
 import '../search/widgets/search_helpers.dart';
+import 'coach_markdown.dart';
 
 /// AI Coach chat (`POST /ai-coach/chat`, Gemini on the backend). Reached from
 /// the profile screen. Conversations are kept server-side; the history sheet
@@ -30,7 +31,10 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
     final text = (preset ?? _controller.text).trim();
     if (text.isEmpty) return;
     _controller.clear();
-    final error = await ref.read(coachProvider.notifier).send(text);
+    final code = Localizations.localeOf(context).languageCode;
+    final error = await ref
+        .read(coachProvider.notifier)
+        .send(text, language: const {'ar', 'fr', 'en'}.contains(code) ? code : null);
     if (error != null && mounted) {
       if (preset == null) _controller.text = text; // give the text back
       showMessage(context, error);
@@ -212,9 +216,12 @@ class _Bubble extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           border: isUser ? null : Border.all(color: theme.dividerColor),
         ),
-        child: SelectableText(
-          message.content,
-          style: theme.textTheme.bodyMedium?.copyWith(color: isUser ? Colors.white : null, height: 1.4),
+        child: SelectableText.rich(
+          coachMarkdown(
+            message.content,
+            theme.textTheme.bodyMedium?.copyWith(color: isUser ? Colors.white : null, height: 1.4) ??
+                const TextStyle(),
+          ),
         ),
       ),
     );

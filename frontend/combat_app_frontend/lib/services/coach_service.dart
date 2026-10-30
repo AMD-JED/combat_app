@@ -11,13 +11,15 @@ class CoachService {
   final Dio _dio = ApiClient.instance.dio;
   static const _chatTimeout = Duration(seconds: 60);
 
-  Future<CoachReply> chat(String message, {int? conversationId}) async {
+  /// [language] is the app's UI language (ar/fr/en): the coach answers in it.
+  Future<CoachReply> chat(String message, {int? conversationId, String? language}) async {
     try {
       final response = await _dio.post(
         ApiConfig.coachChat,
         data: {
           'message': message,
           if (conversationId != null) 'conversation_id': conversationId,
+          if (language != null) 'language': language,
         },
         options: Options(receiveTimeout: _chatTimeout, sendTimeout: _chatTimeout),
       );

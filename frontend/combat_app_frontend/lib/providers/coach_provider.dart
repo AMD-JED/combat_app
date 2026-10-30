@@ -53,7 +53,7 @@ class CoachNotifier extends StateNotifier<CoachState> {
 
   /// Sends [text]; returns an error message (so the screen can put the text
   /// back in the input box) or null on success.
-  Future<String?> send(String text) async {
+  Future<String?> send(String text, {String? language}) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty || state.sending) return null;
 
@@ -61,7 +61,7 @@ class CoachNotifier extends StateNotifier<CoachState> {
     final temp = CoachMessage(id: -DateTime.now().millisecondsSinceEpoch, role: 'user', content: trimmed, createdAt: DateTime.now());
     state = state.copyWith(messages: [...state.messages, temp], sending: true, clearError: true);
     try {
-      final reply = await _service.chat(trimmed, conversationId: state.conversationId);
+      final reply = await _service.chat(trimmed, conversationId: state.conversationId, language: language);
       state = state.copyWith(
         conversationId: reply.conversationId,
         messages: [
