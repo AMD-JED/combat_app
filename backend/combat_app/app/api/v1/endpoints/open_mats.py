@@ -137,3 +137,21 @@ async def list_attendees(open_mat_id: int, db: AsyncSession = Depends(get_db)):
     if not open_mat:
         raise HTTPException(status_code=404, detail="Open mat not found")
     return await repo.list_rsvps(open_mat_id)
+
+
+@router.delete("/{open_mat_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_open_mat(
+    open_mat_id: int,
+    current_user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Gym owner only — removes the open mat and its RSVPs."""
+    repo = OpenMatRepository(db)
+    open_mat = await repo.get_with_gym(open_mat_id)
+    if not open_mat:
+        raise HTTPException(status_code=404, detail="Open mat not found")
+    if not open_mat.gym or open_mat.gym.owner_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Only the gym owner can delete its open mats")
+    # ORM delete (not the bulk repo.delete) so RSVPs cascade on SQLite too.
+    await db.delete(open_mat)
+    await db.commit()

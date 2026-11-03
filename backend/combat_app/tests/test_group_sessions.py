@@ -192,3 +192,25 @@ async def test_gym_is_member_and_list_filters(client: AsyncClient):
     assert [g["name"] for g in (await client.get("/api/v1/gyms/?q=paris")).json()] == ["Alpha Boxing"]
     listed = (await client.get("/api/v1/gyms/", headers=auth(me))).json()
     assert {g["name"]: g["is_member"] for g in listed} == {"Alpha Boxing": True, "Beta Runners": False}
+
+
+@pytest.mark.asyncio
+async def test_delete_open_mat_owner_only_and_cascades_rsvps(client: AsyncClient):
+    owner = await register_and_login(client, "gs_o7@test.com", "gs_o7")
+    other = await register_and_login(client, "gs_x7@test.com", "gs_x7")
+    gym = await create_gym(client, owner)
+    created = await client.post(
+        f"/api/v1/gyms/{gym['id']}/open-mats",
+        json={"title": "Sunday rolls", "is_recurring": False, "event_datetime": in_hours(24)},
+        headers=auth(owner),
+    )
+    assert created.status_code == 201, created.text
+    mat_id = created.json()["id"]
+    assert (await client.post(f"/api/v1/open-mats/{mat_id}/rsvp", headers=auth(other))).status_code == 201
+
+    assert (await client.delete(f"/api/v1/open-mats/{mat_id}")).status_code in (401, 403)
+    assert (await client.delete(f"/api/v1/open-mats/{mat_id}", headers=auth(other))).status_code == 403
+    assert (await client.delete("/api/v1/open-mats/99999", headers=auth(owner))).status_code == 404
+    assert (await client.delete(f"/api/v1/open-mats/{mat_id}", headers=auth(owner))).status_code == 204
+    assert (await client.get(f"/api/v1/open-mats/{mat_id}")).status_code == 404
+    assert (await client.get(f"/api/v1/gyms/{gym['id']}/open-mats")).json() == []
