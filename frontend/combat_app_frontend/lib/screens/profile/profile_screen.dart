@@ -287,6 +287,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 10),
+          _ToolCard(
+            icon: Icons.add_business_outlined,
+            title: l10n.gymCreateCardTitle,
+            subtitle: l10n.gymCreateCardSubtitle,
+            onTap: () => context.push('/gyms/new'),
+          ),
           const SizedBox(height: 20),
           Text(l10n.recentSessionsTitle,
               style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),

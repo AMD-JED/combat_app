@@ -9,7 +9,10 @@ import 'screens/auth/register_screen.dart';
 import 'screens/main_navigation_screen.dart';
 import 'screens/feed/create_post_screen.dart';
 import 'screens/coach/coach_screen.dart';
+import 'screens/gyms/group_session_form_screen.dart';
 import 'screens/gyms/gym_detail_screen.dart';
+import 'screens/gyms/gym_form_screen.dart';
+import 'screens/gyms/open_mat_form_screen.dart';
 import 'screens/training/training_log_screen.dart';
 import 'screens/training/training_screen.dart';
 import 'screens/notifications/notifications_screen.dart';
@@ -22,6 +25,7 @@ import 'screens/messages/chat_screen.dart';
 import 'screens/reels/create_reel_screen.dart';
 import 'screens/stories/create_story_screen.dart';
 import 'screens/stories/story_viewer_screen.dart';
+import 'models/gym_model.dart';
 import 'models/user_model.dart';
 
 class _AuthRouterRefresh extends ChangeNotifier {
@@ -98,6 +102,23 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/notifications', builder: (context, state) => const NotificationsScreen()),
       GoRoute(path: '/sparring', builder: (context, state) => const SparringRequestsScreen()),
       GoRoute(path: '/sparring/post', builder: (context, state) => const SparringPostScreen()),
+      // `/gyms/new` must come before `/gyms/:id`.
+      GoRoute(path: '/gyms/new', builder: (context, state) => const GymFormScreen()),
+      GoRoute(
+        path: '/gyms/:id/edit',
+        builder: (context, state) => GymFormScreen(gym: state.extra as GymModel?),
+      ),
+      GoRoute(
+        path: '/gyms/:id/open-mats/new',
+        builder: (context, state) => OpenMatFormScreen(gymId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0),
+      ),
+      GoRoute(
+        path: '/gyms/:id/sessions/new',
+        builder: (context, state) => GroupSessionFormScreen(
+          gymId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+          gymSports: (state.extra as List<String>?) ?? const [],
+        ),
+      ),
       GoRoute(
         path: '/gyms/:id',
         builder: (context, state) {

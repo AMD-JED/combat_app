@@ -52,4 +52,13 @@ class OpenMatService {
     }
     return getById(openMat.id);
   }
+
+  /// DELETE — gym owner only.
+  Future<void> delete(int id) async {
+    try {
+      await _dio.delete(ApiConfig.openMatById(id));
+    } on DioException catch (e) {
+      throw ApiException.fromDioError(e);
+    }
+  }
 }

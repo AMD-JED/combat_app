@@ -121,6 +121,50 @@ class _GymDetailScreenState extends ConsumerState<GymDetailScreen> {
     }
   }
 
+  /// Opens a management form and reloads the page when something changed.
+  Future<void> _manage(String location, {Object? extra}) async {
+    final changed = await context.push<bool>(location, extra: extra);
+    if (changed == true) _load();
+  }
+
+  Future<bool> _confirm(String title, String body) async {
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.cancelButton)),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.deleteButton)),
+        ],
+      ),
+    );
+    return ok == true;
+  }
+
+  Future<void> _deleteSession(GroupSessionModel session) async {
+    final l10n = AppLocalizations.of(context)!;
+    if (!await _confirm(l10n.sessionDeleteTitle, l10n.sessionDeleteBody)) return;
+    try {
+      await _sessionService.delete(session.id);
+      if (mounted) setState(() => _sessions = _sessions.where((s) => s.id != session.id).toList());
+    } catch (e) {
+      if (mounted) showMessage(context, e.toString());
+    }
+  }
+
+  Future<void> _deleteOpenMat(OpenMatModel openMat) async {
+    final l10n = AppLocalizations.of(context)!;
+    if (!await _confirm(l10n.openMatDeleteTitle, l10n.openMatDeleteBody)) return;
+    try {
+      await _openMatService.delete(openMat.id);
+      if (mounted) setState(() => _openMats = _openMats.where((m) => m.id != openMat.id).toList());
+    } catch (e) {
+      if (mounted) showMessage(context, e.toString());
+    }
+  }
+
   Future<void> _openDirections(GymModel gym) async {
     final query = [gym.name, if (gym.location != null) gym.location!].join(' ');
     final uri = Uri.https('www.google.com', '/maps/search/', {'api': '1', 'query': query});
@@ -269,6 +313,39 @@ class _GymDetailScreenState extends ConsumerState<GymDetailScreen> {
             ],
           ],
         ),
+        if (isOwner) ...[
+          const SizedBox(height: 14),
+          CardShell(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.gymManageTitle, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800)),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: () => _manage('/gyms/${gym.id}/edit', extra: gym),
+                      icon: const Icon(Icons.edit_outlined, size: 18),
+                      label: Text(l10n.gymEditAction),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => _manage('/gyms/${gym.id}/open-mats/new'),
+                      icon: const Icon(Icons.add, size: 18),
+                      label: Text(l10n.gymAddOpenMat),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => _manage('/gyms/${gym.id}/sessions/new', extra: gym.sports),
+                      icon: const Icon(Icons.add, size: 18),
+                      label: Text(l10n.gymAddSession),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
         if (gym.description != null && gym.description!.isNotEmpty) ...[
           const SizedBox(height: 18),
           _Heading(l10n.gymAbout),
@@ -318,6 +395,7 @@ class _GymDetailScreenState extends ConsumerState<GymDetailScreen> {
         else
           for (final s in _sessions) ...[
             SessionCard(session: s, onToggle: () => _toggleSession(s)),
+            if (isOwner) _OwnerDelete(label: l10n.manageDelete, onTap: () => _deleteSession(s)),
             const SizedBox(height: 10),
           ],
         const SizedBox(height: 12),
@@ -327,6 +405,7 @@ class _GymDetailScreenState extends ConsumerState<GymDetailScreen> {
         else
           for (final m in _openMats) ...[
             OpenMatCard(openMat: m, onToggle: () => _toggleOpenMat(m)),
+            if (isOwner) _OwnerDelete(label: l10n.manageDelete, onTap: () => _deleteOpenMat(m)),
             const SizedBox(height: 10),
           ],
       ],
@@ -345,6 +424,27 @@ class _Heading extends StatelessWidget {
       child: Text(
         text,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800, fontSize: 16),
+      ),
+    );
+  }
+}
+
+
+/// Small "Delete" link under a session / open mat card, owner only.
+class _OwnerDelete extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+  const _OwnerDelete({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: AlignmentDirectional.centerEnd,
+      child: TextButton.icon(
+        onPressed: onTap,
+        icon: const Icon(Icons.delete_outline, size: 18),
+        label: Text(label),
+        style: TextButton.styleFrom(foregroundColor: const Color(0xFFEF4444)),
       ),
     );
   }

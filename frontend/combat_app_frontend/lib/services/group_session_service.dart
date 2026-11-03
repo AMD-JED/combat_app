@@ -53,4 +53,13 @@ class GroupSessionService {
     }
     return getById(session.id);
   }
+
+  /// DELETE — gym owner only.
+  Future<void> delete(int id) async {
+    try {
+      await _dio.delete(ApiConfig.groupSessionById(id));
+    } on DioException catch (e) {
+      throw ApiException.fromDioError(e);
+    }
+  }
 }
