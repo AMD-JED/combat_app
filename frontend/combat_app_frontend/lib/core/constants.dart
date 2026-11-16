@@ -84,6 +84,7 @@ class ApiConfig {
   static const String notifications = '/notifications/';
   static const String notificationsUnreadCount = '/notifications/unread-count';
   static const String notificationsReadAll = '/notifications/read-all';
+  static const String notificationDeviceTokens = '/notifications/device-tokens';
   static String notificationRead(int id) => '/notifications/$id/read';
   static String notificationById(int id) => '/notifications/$id';
 

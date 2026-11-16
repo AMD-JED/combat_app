@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/secure_storage.dart';
 import '../models/user_model.dart';
 import '../services/auth_service.dart';
+import '../services/push_service.dart';
 
 enum AuthStatus { unknown, authenticated, unauthenticated }
 
@@ -57,6 +58,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     try {
       final user = await _authService.getMe();
       state = state.copyWith(status: AuthStatus.authenticated, user: user);
+      PushService.instance.register();
     } catch (_) {
       // The Dio interceptor already clears the stored tokens when a 401 could
       // not be refreshed (the session is really over). Any other failure —
@@ -77,6 +79,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         user: user,
         isLoading: false,
       );
+      PushService.instance.register();
       return true;
     } catch (e) {
       state = state.copyWith(isLoading: false, errorMessage: e.toString());
@@ -123,6 +126,9 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   Future<void> logout() async {
+    // Must happen BEFORE the tokens are cleared: the unregister call needs
+    // the session. Best effort — never blocks or fails the logout.
+    await PushService.instance.unregister();
     await _authService.logout();
     state = const AuthState(status: AuthStatus.unauthenticated);
   }
