@@ -9,6 +9,7 @@ import '../../models/user_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/message_service.dart';
 import '../../services/user_service.dart';
+import '../moderation/report_sheet.dart';
 
 /// GET /users/{username} → UserPublicResponse.
 /// Used whenever the person taps another athlete's name/avatar — e.g. from
@@ -116,7 +117,27 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
     final isMe = _user != null && _user!.id == myId;
 
     return Scaffold(
-      appBar: AppBar(title: Text('@${widget.username}')),
+      appBar: AppBar(
+        title: Text('@${widget.username}'),
+        actions: [
+          if (_user != null && !isMe)
+            PopupMenuButton<String>(
+              onSelected: (value) async {
+                final user = _user!;
+                if (value == 'report') {
+                  showReportSheet(context, targetType: 'user', targetId: user.id);
+                } else if (value == 'block') {
+                  final blocked = await confirmAndBlock(context, ref, user);
+                  if (blocked && context.mounted) context.pop();
+                }
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem(value: 'report', child: Text(l10n.reportAction)),
+                PopupMenuItem(value: 'block', child: Text(l10n.blockUserAction)),
+              ],
+            ),
+        ],
+      ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _error != null

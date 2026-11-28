@@ -35,6 +35,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.core.security import decode_token
 from app.core.dependencies import get_current_active_user
+from app.repositories.moderation_repository import ModerationRepository
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
 from app.repositories.message_repository import ConversationRepository, MessageRepository
@@ -114,10 +115,13 @@ async def list_conversations(
     conv_repo = ConversationRepository(db)
     msg_repo = MessageRepository(db)
     conversations = await conv_repo.get_user_conversations(current_user.id)
+    hidden = await ModerationRepository(db).hidden_user_ids(current_user.id)
 
     result = []
     for conv in conversations:
         other = conv.other_user(current_user.id)
+        if other.id in hidden:
+            continue
         msgs = await msg_repo.get_conversation_messages(conv.id, limit=1)
         unread = await msg_repo.unread_count(conv.id, current_user.id)
         result.append(
@@ -147,6 +151,9 @@ async def open_conversation(
     target = await user_repo.get_by_id(user_id)
     if not target:
         raise HTTPException(status_code=404, detail="User not found")
+
+    if await ModerationRepository(db).is_blocked_either_way(current_user.id, user_id):
+        raise HTTPException(status_code=403, detail="You cannot message this user")
 
     conv_repo = ConversationRepository(db)
     conv, created = await conv_repo.get_or_create(current_user.id, user_id)
@@ -192,6 +199,9 @@ async def send_message_rest(
         raise HTTPException(status_code=403, detail="Not a participant of this conversation")
 
     conversation = await conv_repo.get_by_id(conversation_id)
+    other_id = conversation.user_2_id if conversation.user_1_id == current_user.id else conversation.user_1_id
+    if await ModerationRepository(db).is_blocked_either_way(current_user.id, other_id):
+        raise HTTPException(status_code=403, detail="You cannot message this user")
 
     msg_repo = MessageRepository(db)
     msg = await msg_repo.send(
@@ -320,6 +330,12 @@ async def websocket_endpoint(
 
                 if not await conv_repo.user_belongs_to(current_user.id, incoming.conversation_id):
                     await websocket.send_json({"event": "error", "data": {"detail": "Not a participant"}})
+                    continue
+
+                ws_conv = await conv_repo.get_by_id(incoming.conversation_id)
+                ws_other = ws_conv.user_2_id if ws_conv.user_1_id == current_user.id else ws_conv.user_1_id
+                if await ModerationRepository(db).is_blocked_either_way(current_user.id, ws_other):
+                    await websocket.send_json({"event": "error", "data": {"detail": "You cannot message this user"}})
                     continue
 
                 try:

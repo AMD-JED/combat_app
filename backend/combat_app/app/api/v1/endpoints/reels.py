@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.dependencies import get_current_active_user
+from app.repositories.moderation_repository import ModerationRepository
 from app.models.user import User
 from app.models.reel import Reel
 from app.repositories.reel_repository import ReelRepository
@@ -98,6 +99,8 @@ async def get_reels_feed(
 ):
     repo = ReelRepository(db)
     reels = await repo.get_feed(sport_id=sport_id, skip=skip, limit=limit)
+    hidden = await ModerationRepository(db).hidden_user_ids(current_user.id)
+    reels = [r for r in reels if r.author_id not in hidden]
     following = await repo.followed_author_ids(current_user.id, [r.author_id for r in reels])
     return [_serialize_reel(r, current_user.id, following_ids=following) for r in reels]
 

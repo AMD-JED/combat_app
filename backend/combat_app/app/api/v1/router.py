@@ -2,7 +2,7 @@ from fastapi import APIRouter
 from app.api.v1.endpoints import (
     auth, users, posts, exercises, uploads, messages, sports, sparring,
     gyms, open_mats, search, training, ai_coach, stories, highlights, reels,
-    notifications, reminders, group_sessions,
+    notifications, reminders, group_sessions, moderation,
 )
 
 api_router = APIRouter(prefix="/api/v1")
@@ -26,3 +26,4 @@ api_router.include_router(highlights.router)
 api_router.include_router(reels.router)
 api_router.include_router(notifications.router)
 api_router.include_router(reminders.router)
+api_router.include_router(moderation.router)

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../providers/locale_provider.dart';
@@ -70,6 +71,24 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ],
             ),
+          ),
+          const Divider(height: 32),
+          _SectionHeader(title: l10n.settingsLegalSection),
+          ListTile(
+            leading: const Icon(Icons.rate_review_outlined),
+            title: Text(l10n.feedbackEntry),
+            subtitle: Text(l10n.feedbackEntrySubtitle),
+            onTap: () => context.push('/feedback'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.block_outlined),
+            title: Text(l10n.settingsBlockedUsers),
+            onTap: () => context.push('/blocked'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(l10n.settingsTerms),
+            onTap: () => context.push('/terms'),
           ),
         ],
       ),

@@ -12,6 +12,7 @@ from app.models.ai_coach import AICoachConversation, AICoachMessage
 from app.models.story import Story, StoryView, StoryLike, Highlight, HighlightStory
 from app.models.reel import Reel, ReelLike
 from app.models.notification import Notification, DeviceToken, SessionReminder
+from app.models.moderation import UserBlock, Report, Feedback
 
 __all__ = [
     "User", "follows", "SportType", "WeightClass",
@@ -28,4 +29,5 @@ __all__ = [
     "Story", "StoryView", "StoryLike", "Highlight", "HighlightStory",
     "Reel", "ReelLike",
     "Notification", "DeviceToken", "SessionReminder",
+    "UserBlock", "Report", "Feedback",
 ]

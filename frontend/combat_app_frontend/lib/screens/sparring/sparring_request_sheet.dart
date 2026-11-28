@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/api_exception.dart';
+import '../../core/error_text.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/gym_model.dart';
 import '../../models/user_model.dart';
@@ -109,7 +109,7 @@ class _SparringRequestSheetState extends ConsumerState<SparringRequestSheet> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _sending = false);
-      showMessage(context, e is ApiException ? e.message : e.toString());
+      showMessage(context, friendlyError(l10n, e));
     }
   }
 
@@ -146,7 +146,7 @@ class _SparringRequestSheetState extends ConsumerState<SparringRequestSheet> {
             ),
             const SizedBox(height: 20),
             DropdownButtonFormField<int?>(
-              value: _gymId,
+              initialValue: _gymId,
               isExpanded: true,
               decoration: InputDecoration(labelText: l10n.sparringGymLabel, prefixIcon: const Icon(Icons.fitness_center)),
               items: [

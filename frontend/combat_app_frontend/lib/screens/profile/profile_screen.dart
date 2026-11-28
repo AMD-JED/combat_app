@@ -7,7 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/training_session_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/sports_provider.dart';
-import '../../services/training_service.dart';
+import '../../providers/training_provider.dart';
 import '../feed/widgets/feed_helpers.dart' show formatRelativeTime;
 import 'widgets/profile_labels.dart';
 
@@ -33,9 +33,11 @@ class ProfileScreen extends ConsumerStatefulWidget {
 }
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
-  final _trainingService = TrainingService();
-  late final Future<List<TrainingSessionModel>> _sessionsFuture =
-      _trainingService.getMySessions(limit: 3);
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() => ref.read(trainingProvider.notifier).load());
+  }
 
   Future<void> _confirmLogout() async {
     final l10n = AppLocalizations.of(context)!;
@@ -298,20 +300,21 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           Text(l10n.recentSessionsTitle,
               style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 10),
-          FutureBuilder<List<TrainingSessionModel>>(
-            future: _sessionsFuture,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState != ConnectionState.done) {
+          Builder(
+            builder: (context) {
+              final training = ref.watch(trainingProvider);
+              // Past sessions only (planned ones live in /training), newest first.
+              final sessions = training.history.take(3).toList();
+              if (training.loading && training.sessions.isEmpty) {
                 return const Padding(
                   padding: EdgeInsets.symmetric(vertical: 12),
                   child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
                 );
               }
-              if (snapshot.hasError) {
+              if (training.error != null && training.sessions.isEmpty) {
                 return Text(l10n.recentSessionsLoadError,
                     style: TextStyle(color: theme.colorScheme.onSurfaceVariant, fontSize: 13));
               }
-              final sessions = snapshot.data!;
               if (sessions.isEmpty) {
                 return Text(l10n.recentSessionsEmpty,
                     style: TextStyle(

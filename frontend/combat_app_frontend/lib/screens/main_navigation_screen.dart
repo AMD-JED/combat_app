@@ -9,6 +9,7 @@ import '../providers/sports_provider.dart';
 import 'feed/feed_screen.dart';
 import 'messages/conversations_screen.dart';
 import 'profile/profile_screen.dart';
+import 'quick_create_sheet.dart';
 import 'reels/reels_screen.dart';
 import 'search/search_screen.dart';
 
@@ -22,9 +23,13 @@ class MainNavigationScreen extends ConsumerStatefulWidget {
 class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen> with WidgetsBindingObserver {
   int _selectedIndex = 0;
 
-  // Tab indexes — keep in sync with the NavigationDestinations below.
+  // PAGE indexes (the IndexedStack). The bar has one more slot: the centre
+  // "+" at bar index 2 opens the quick-create sheet and is not a page.
   static const int _reelsIndex = 1;
   static const int _searchIndex = 2;
+  static const int _plusBarIndex = 2;
+
+  int get _barIndex => _selectedIndex < _plusBarIndex ? _selectedIndex : _selectedIndex + 1;
 
   @override
   void initState() {
@@ -78,9 +83,13 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen> wit
         ],
       ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
+        selectedIndex: _barIndex,
         onDestinationSelected: (index) {
-          setState(() => _selectedIndex = index);
+          if (index == _plusBarIndex) {
+            showQuickCreateSheet(context);
+            return;
+          }
+          setState(() => _selectedIndex = index < _plusBarIndex ? index : index - 1);
         },
         backgroundColor: theme.cardTheme.color,
         indicatorColor: accent.withValues(alpha: 0.15),
@@ -94,6 +103,10 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen> wit
             icon: Icon(Icons.play_circle_outline, color: muted),
             selectedIcon: Icon(Icons.play_circle, color: accent),
             label: l10n.reelsTab,
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.add_circle, color: accent, size: 34),
+            label: l10n.createTab,
           ),
           NavigationDestination(
             icon: Icon(Icons.search_outlined, color: muted),

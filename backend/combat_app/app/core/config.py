@@ -1,3 +1,4 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from functools import lru_cache
 from typing import List
@@ -13,6 +14,22 @@ class Settings(BaseSettings):
 
     # --- Database ---
     DATABASE_URL: str
+
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def _normalize_database_url(cls, v: str) -> str:
+        """Hosting providers hand out `postgres://` / `postgresql://` URLs
+        (often with `?sslmode=require`); this app needs the asyncpg driver
+        and asyncpg spells that option `ssl`. SQLite URLs pass untouched."""
+        if v.startswith("postgres://"):
+            v = "postgresql+asyncpg://" + v[len("postgres://"):]
+        elif v.startswith("postgresql://"):
+            v = "postgresql+asyncpg://" + v[len("postgresql://"):]
+        if v.startswith("postgresql+asyncpg://"):
+            v = v.replace("sslmode=", "ssl=")
+            for junk in ("&channel_binding=require", "channel_binding=require&", "?channel_binding=require"):
+                v = v.replace(junk, "?" if junk.startswith("?") and "&" in v else "")
+        return v
 
     # --- JWT ---
     SECRET_KEY: str

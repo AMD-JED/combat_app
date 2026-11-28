@@ -1,0 +1,29 @@
+# Render Blueprint — backend only. Database: Neon (free, no expiry);
+# Redis: Upstash (free). Secrets are entered in the Render dashboard
+# (sync: false) and are NOT stored in git.
+services:
+  - type: web
+    name: athletes-hub-api
+    runtime: docker
+    rootDir: backend/combat_app
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: '["*"]'
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FIREBASE_CREDENTIALS_JSON
+        sync: false

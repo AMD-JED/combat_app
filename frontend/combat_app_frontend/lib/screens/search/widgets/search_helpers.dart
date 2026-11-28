@@ -1,3 +1,4 @@
+import '../../../core/error_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -121,6 +122,6 @@ Future<void> openChatWith(BuildContext context, UserModel user, {bool challenge 
     if (!context.mounted) return;
     context.push('/messages/$conversationId${challenge ? '?challenge=1' : ''}', extra: user);
   } catch (e) {
-    if (context.mounted) showMessage(context, e.toString());
+    if (context.mounted) showMessage(context, friendlyError(AppLocalizations.of(context)!, e));
   }
 }

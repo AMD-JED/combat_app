@@ -11,6 +11,7 @@ import '../../../models/reel_model.dart';
 import '../../../providers/reels_provider.dart';
 import '../../feed/widgets/feed_helpers.dart';
 import '../../messages/widgets/chat_helpers.dart' show videoPosterUrl;
+import '../../moderation/report_sheet.dart';
 import 'reel_comments_sheet.dart';
 
 /// One full-screen reel: the video, the right-hand action bar and the
@@ -352,6 +353,14 @@ class _ReelPageState extends ConsumerState<ReelPage> {
                   tooltip: widget.muted ? l10n.reelsUnmuteTooltip : l10n.reelsMuteTooltip,
                   onTap: widget.onToggleMute,
                 ),
+                if (!widget.isMine) ...[
+                  const SizedBox(height: 14),
+                  _Action(
+                    icon: Icons.flag_outlined,
+                    tooltip: l10n.reportAction,
+                    onTap: () => showReportSheet(context, targetType: 'reel', targetId: reel.id),
+                  ),
+                ],
                 if (widget.isMine) ...[
                   const SizedBox(height: 14),
                   _Action(

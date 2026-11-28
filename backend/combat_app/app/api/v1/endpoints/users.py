@@ -4,6 +4,7 @@ from typing import List
 
 from app.core.database import get_db
 from app.core.dependencies import get_current_active_user
+from app.repositories.moderation_repository import ModerationRepository
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
 from app.schemas.user import UserPublicResponse, UserUpdate
@@ -57,6 +58,9 @@ async def toggle_follow(
     target = await repo.get_by_id(user_id)
     if not target:
         raise HTTPException(status_code=404, detail="User not found")
+
+    if await ModerationRepository(db).is_blocked_either_way(current_user.id, user_id):
+        raise HTTPException(status_code=403, detail="You cannot follow this user")
 
     followed = await repo.follow(current_user.id, user_id)
     if not followed:

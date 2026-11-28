@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../models/reminder_model.dart';
@@ -104,16 +105,37 @@ class _TrainingScreenState extends ConsumerState<TrainingScreen> {
   }
 }
 
-class _SessionsTab extends ConsumerWidget {
+class _SessionsTab extends ConsumerStatefulWidget {
   final TrainingState state;
   const _SessionsTab({required this.state});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_SessionsTab> createState() => _SessionsTabState();
+}
+
+class _SessionsTabState extends ConsumerState<_SessionsTab> {
+  /// Monday of the week shown by the strip.
+  late DateTime _weekStart = _mondayOf(DateTime.now());
+  DateTime? _selectedDay;
+
+  static DateTime _mondayOf(DateTime d) {
+    final day = DateTime(d.year, d.month, d.day);
+    return day.subtract(Duration(days: day.weekday - 1));
+  }
+
+  static bool _sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final upcoming = state.upcoming;
-    final history = state.history;
+    final state = widget.state;
+    final selected = _selectedDay;
+
+    List<TrainingSessionModel> pick(List<TrainingSessionModel> all) =>
+        selected == null ? all : all.where((s) => _sameDay(s.sessionDate.toLocal(), selected)).toList();
+    final upcoming = pick(state.upcoming);
+    final history = pick(state.history);
 
     final rows = <Widget>[
       if (upcoming.isNotEmpty) _Header(l10n.trainingUpcoming),
@@ -122,24 +144,131 @@ class _SessionsTab extends ConsumerWidget {
       for (final s in history) _SessionCard(session: s),
     ];
 
+    final strip = _WeekStrip(
+      weekStart: _weekStart,
+      sessions: state.sessions,
+      selected: selected,
+      onPrev: () => setState(() => _weekStart = _weekStart.subtract(const Duration(days: 7))),
+      onNext: () => setState(() => _weekStart = _weekStart.add(const Duration(days: 7))),
+      onSelect: (d) => setState(() => _selectedDay = (selected != null && _sameDay(selected, d)) ? null : d),
+    );
+
+    final emptyText = selected != null && state.sessions.isNotEmpty ? l10n.weekNoSessionsDay : l10n.trainingEmpty;
+
     return RefreshIndicator(
       onRefresh: () => ref.read(trainingProvider.notifier).load(),
-      child: rows.isEmpty
-          ? ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              children: [
-                SizedBox(height: MediaQuery.of(context).size.height * 0.2),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 32),
-                  child: Text(l10n.trainingEmpty, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
-                ),
-              ],
-            )
-          : ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-              children: rows,
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+        children: [
+          strip,
+          if (selected != null)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                onPressed: () => setState(() => _selectedDay = null),
+                child: Text(l10n.weekStripClear),
+              ),
             ),
+          if (rows.isEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 48, 16, 0),
+              child: Text(emptyText, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+            )
+          else
+            ...rows,
+        ],
+      ),
+    );
+  }
+}
+
+String _dayLabel(String locale, DateTime d) {
+  try {
+    return DateFormat.E(locale).format(d);
+  } catch (_) {
+    // Date symbols not loaded for this locale: fall back to English names.
+    const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    return names[d.weekday - 1];
+  }
+}
+
+/// Seven days (Mon-Sun) with a dot per day that has sessions; tap a day to
+/// filter the list, tap again to clear.
+class _WeekStrip extends StatelessWidget {
+  final DateTime weekStart;
+  final List<TrainingSessionModel> sessions;
+  final DateTime? selected;
+  final VoidCallback onPrev;
+  final VoidCallback onNext;
+  final ValueChanged<DateTime> onSelect;
+
+  const _WeekStrip({
+    required this.weekStart,
+    required this.sessions,
+    required this.selected,
+    required this.onPrev,
+    required this.onNext,
+    required this.onSelect,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final accent = theme.colorScheme.primary;
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final locale = Localizations.localeOf(context).toString();
+    final today = DateTime.now();
+
+    int countOn(DateTime d) => sessions.where((s) {
+          final l = s.sessionDate.toLocal();
+          return l.year == d.year && l.month == d.month && l.day == d.day;
+        }).length;
+
+    return Row(
+      children: [
+        IconButton(onPressed: onPrev, icon: const Icon(Icons.chevron_left)),
+        for (var i = 0; i < 7; i++)
+          Expanded(
+            child: Builder(builder: (context) {
+              final d = weekStart.add(Duration(days: i));
+              final isSelected = selected != null && selected!.year == d.year && selected!.month == d.month && selected!.day == d.day;
+              final isToday = today.year == d.year && today.month == d.month && today.day == d.day;
+              final n = countOn(d);
+              return InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => onSelect(d),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  decoration: BoxDecoration(
+                    color: isSelected ? accent.withValues(alpha: 0.18) : null,
+                    borderRadius: BorderRadius.circular(12),
+                    border: isToday ? Border.all(color: accent.withValues(alpha: 0.6)) : null,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(_dayLabel(locale, d), style: TextStyle(fontSize: 11, color: muted)),
+                      const SizedBox(height: 4),
+                      Text('${d.day}',
+                          style: TextStyle(fontWeight: FontWeight.w800, color: isSelected ? accent : null)),
+                      const SizedBox(height: 4),
+                      Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: n > 0 ? accent : Colors.transparent,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ),
+        IconButton(onPressed: onNext, icon: const Icon(Icons.chevron_right)),
+      ],
     );
   }
 }

@@ -10,7 +10,8 @@ from app.core.database import Base
 from app.models import *  # noqa - registers all models
 
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+# `%` must be doubled: configparser treats it as interpolation.
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%", "%%"))
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)

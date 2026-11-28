@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.dependencies import get_current_active_user
+from app.repositories.moderation_repository import ModerationRepository
 from app.models.user import User
 from app.repositories.gym_repository import GymRepository
 from app.repositories.open_mat_repository import OpenMatRepository
@@ -71,6 +72,8 @@ async def get_match_suggestions(
 
     sparring_repo = SparringRepository(db)
     candidates = await sparring_repo.get_combat_matches(current_user.id, limit=limit)
+    hidden = await ModerationRepository(db).hidden_user_ids(current_user.id)
+    candidates = [c for c in candidates if c.user_id not in hidden]
 
     suggestions: List[SparringMatchSuggestion] = []
     for profile in candidates:
@@ -121,6 +124,9 @@ async def create_sparring_request(
     recipient = await user_repo.get_by_id(payload.recipient_id)
     if not recipient:
         raise HTTPException(status_code=404, detail="Recipient not found")
+
+    if await ModerationRepository(db).is_blocked_either_way(current_user.id, payload.recipient_id):
+        raise HTTPException(status_code=403, detail="You cannot send a request to this user")
 
     sparring_repo = SparringRepository(db)
     existing = await sparring_repo.get_active_between(current_user.id, payload.recipient_id)

@@ -3,6 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'providers/auth_provider.dart';
+import 'providers/welcome_provider.dart';
+import 'screens/feedback/feedback_screen.dart';
+import 'screens/moderation/blocked_users_screen.dart';
+import 'screens/onboarding/terms_screen.dart';
+import 'screens/onboarding/welcome_screen.dart';
 import 'screens/splash/splash_screen.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/register_screen.dart';
@@ -35,6 +40,9 @@ class _AuthRouterRefresh extends ChangeNotifier {
         notifyListeners();
       }
     });
+    ref.listen<bool?>(welcomeAcceptedProvider, (previous, next) {
+      if (previous != next) notifyListeners();
+    });
   }
 }
 
@@ -56,7 +64,16 @@ final routerProvider = Provider<GoRouter>((ref) {
 
       final loggedIn = authState.status == AuthStatus.authenticated;
 
-      if (!loggedIn && !isAuthRoute) return '/login';
+      final loc = state.matchedLocation;
+      final isWelcome = loc == '/welcome';
+      final isTerms = loc == '/terms';
+      final welcome = ref.read(welcomeAcceptedProvider);
+
+      if (!loggedIn && isWelcome) return '/login';
+      if (!loggedIn && !isAuthRoute && !isTerms) return '/login';
+      // Intro + terms acceptance is mandatory once per device.
+      if (loggedIn && welcome == false && !isWelcome && !isTerms) return '/welcome';
+      if (loggedIn && welcome == true && isWelcome) return '/main';
       if (loggedIn && (isAuthRoute || isSplash)) return '/main';
 
       return null;
@@ -65,6 +82,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/', builder: (context, state) => const SplashScreen()),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(path: '/register', builder: (context, state) => const RegisterScreen()),
+      GoRoute(path: '/welcome', builder: (context, state) => const WelcomeScreen()),
+      GoRoute(path: '/terms', builder: (context, state) => const TermsScreen()),
+      GoRoute(path: '/feedback', builder: (context, state) => const FeedbackScreen()),
+      GoRoute(path: '/blocked', builder: (context, state) => const BlockedUsersScreen()),
       GoRoute(path: '/main', builder: (context, state) => const MainNavigationScreen()),
       GoRoute(path: '/create-post', builder: (context, state) => const CreatePostScreen()),
       GoRoute(

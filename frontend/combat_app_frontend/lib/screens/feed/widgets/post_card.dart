@@ -11,6 +11,7 @@ import '../../../models/post_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/post_provider.dart';
 import '../../../providers/sports_provider.dart';
+import '../../moderation/report_sheet.dart';
 import 'feed_helpers.dart';
 import 'reaction_button.dart';
 import 'reaction_config.dart';
@@ -188,6 +189,21 @@ class _PostCardState extends ConsumerState<PostCard> {
                           ],
                         ),
                       ),
+                    ],
+                  )
+                else
+                  PopupMenuButton<String>(
+                    icon: Icon(Icons.more_horiz, color: muted),
+                    onSelected: (value) {
+                      if (value == 'report') {
+                        showReportSheet(context, targetType: 'post', targetId: post.id);
+                      } else if (value == 'block') {
+                        confirmAndBlock(context, ref, author);
+                      }
+                    },
+                    itemBuilder: (context) => [
+                      PopupMenuItem<String>(value: 'report', child: Text(l10n.reportAction)),
+                      PopupMenuItem<String>(value: 'block', child: Text(l10n.blockUserAction)),
                     ],
                   ),
               ],
