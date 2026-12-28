@@ -13,6 +13,7 @@ import 'providers/sports_provider.dart';
 import 'providers/theme_mode_provider.dart';
 import 'router.dart';
 import 'services/push_service.dart';
+import 'widgets/web_frame.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -80,6 +81,7 @@ class _CombatSportsAppState extends ConsumerState<CombatSportsApp> {
       darkTheme: AppTheme.themeFor(accent, brightness: Brightness.dark),
       themeMode: themeMode,
       routerConfig: router,
+      builder: (context, child) => WebFrame(child: child!),
       // Language + theme are user preferences now (Settings screen), not
       // fixed decisions — see locale_provider.dart / theme_mode_provider.dart.
       // Flutter derives text direction from the active locale automatically

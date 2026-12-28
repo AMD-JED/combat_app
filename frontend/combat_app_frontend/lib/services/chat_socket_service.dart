@@ -46,7 +46,7 @@ class ChatSocketService {
     }
 
     // http://... -> ws://...   https://... -> wss://...
-    const httpBase = ApiConfig.baseUrl;
+    final httpBase = ApiConfig.baseUrl;
     final wsBase = httpBase.startsWith('https')
         ? httpBase.replaceFirst('https', 'wss')
         : httpBase.replaceFirst('http', 'ws');

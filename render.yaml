@@ -1,11 +1,12 @@
-# Render Blueprint — backend only. Database: Neon (free, no expiry);
+# Render Blueprint — web app + API in one service. Database: Neon (free, no expiry);
 # Redis: Upstash (free). Secrets are entered in the Render dashboard
 # (sync: false) and are NOT stored in git.
 services:
   - type: web
     name: athletes-hub-api
     runtime: docker
-    rootDir: backend/combat_app
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     plan: free
     healthCheckPath: /health
     envVars:

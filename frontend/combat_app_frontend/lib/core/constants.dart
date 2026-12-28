@@ -18,10 +18,17 @@ class ApiConfig {
   static const String _defaultBaseUrl =
       kIsWeb ? 'http://localhost:8000/api/v1' : 'http://10.0.2.2:8000/api/v1';
 
-  static const String baseUrl = String.fromEnvironment(
+  static const String _envBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue: _defaultBaseUrl,
   );
+
+  static final String baseUrl = resolveBaseUrl(_envBaseUrl, Uri.base);
+
+  /// A value like `/api/v1` means "same server that served this web page".
+  /// It must become absolute so the chat socket can derive ws:// / wss://.
+  static String resolveBaseUrl(String value, Uri page) =>
+      value.startsWith('/') ? '${page.origin}$value' : value;
 
   // Auth
   static const String register = '/auth/register';
