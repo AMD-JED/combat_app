@@ -13,6 +13,9 @@ from app.models.story import Story, StoryView, StoryLike, Highlight, HighlightSt
 from app.models.reel import Reel, ReelLike
 from app.models.notification import Notification, DeviceToken, SessionReminder
 from app.models.moderation import UserBlock, Report, Feedback
+from app.models.program import (
+    Program, ProgramDay, ProgramExercise, ProgramEnrollment, ProgramDayCompletion,
+)
 
 __all__ = [
     "User", "follows", "SportType", "WeightClass",
@@ -30,4 +33,5 @@ __all__ = [
     "Reel", "ReelLike",
     "Notification", "DeviceToken", "SessionReminder",
     "UserBlock", "Report", "Feedback",
+    "Program", "ProgramDay", "ProgramExercise", "ProgramEnrollment", "ProgramDayCompletion",
 ]

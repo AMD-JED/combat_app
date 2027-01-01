@@ -25,6 +25,10 @@ import 'screens/sparring/sparring_post_screen.dart';
 import 'screens/sparring/sparring_requests_screen.dart';
 import 'screens/profile/edit_profile_screen.dart';
 import 'screens/profile/public_profile_screen.dart';
+import 'screens/programs/program_day_screen.dart';
+import 'screens/programs/program_detail_screen.dart';
+import 'screens/programs/program_form_screen.dart';
+import 'screens/programs/programs_screen.dart';
 import 'screens/settings/settings_screen.dart';
 import 'screens/messages/chat_screen.dart';
 import 'screens/reels/create_reel_screen.dart';
@@ -123,6 +127,40 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/notifications', builder: (context, state) => const NotificationsScreen()),
       GoRoute(path: '/sparring', builder: (context, state) => const SparringRequestsScreen()),
       GoRoute(path: '/sparring/post', builder: (context, state) => const SparringPostScreen()),
+      GoRoute(
+        path: '/programs',
+        builder: (context, state) => ProgramsScreen(
+          coachId: int.tryParse(state.uri.queryParameters['coach'] ?? ''),
+        ),
+      ),
+      // `new` routes must come before the `:id` ones.
+      GoRoute(path: '/programs/new', builder: (context, state) => const ProgramFormScreen()),
+      GoRoute(
+        path: '/programs/:id',
+        builder: (context, state) => ProgramDetailScreen(
+          programId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/programs/:id/edit',
+        builder: (context, state) => ProgramFormScreen(
+          programId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/programs/:id/days/new',
+        builder: (context, state) => ProgramDayScreen(
+          programId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/programs/:id/days/:week/:day',
+        builder: (context, state) => ProgramDayScreen(
+          programId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+          week: int.tryParse(state.pathParameters['week'] ?? ''),
+          day: int.tryParse(state.pathParameters['day'] ?? ''),
+        ),
+      ),
       // `/gyms/new` must come before `/gyms/:id`.
       GoRoute(path: '/gyms/new', builder: (context, state) => const GymFormScreen()),
       GoRoute(

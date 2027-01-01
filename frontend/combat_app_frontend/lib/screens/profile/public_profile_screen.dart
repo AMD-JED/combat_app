@@ -238,6 +238,15 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
                           ],
                         ),
 
+                      if (!isMe && _user!.isCoach) ...[
+                        const SizedBox(height: 12),
+                        OutlinedButton.icon(
+                          onPressed: () => context.push('/programs?coach=${_user!.id}'),
+                          icon: const Icon(Icons.event_note_outlined),
+                          label: Text(l10n.programsTitle),
+                        ),
+                      ],
+
                       const SizedBox(height: 20),
                       _InfoTile(icon: Icons.sports_kabaddi, label: l10n.sportLabel,
                           value: sportTypeLabel(l10n, _user!.sportType)),
