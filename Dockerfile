@@ -1,7 +1,8 @@
 # One image for testers: the Flutter web app + the FastAPI backend, one URL.
 # Set FLUTTER_REF to your local `flutter --version` if "stable" breaks a build.
 FROM debian:bookworm-slim AS web
-ARG FLUTTER_REF=stable
+ARG FLUTTER_REF=3.44.8
+ENV TAR_OPTIONS="--no-same-owner"
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git unzip xz-utils zip && rm -rf /var/lib/apt/lists/*
 RUN git clone --depth 1 --branch "$FLUTTER_REF" https://github.com/flutter/flutter.git /flutter
 ENV PATH="/flutter/bin:$PATH"
